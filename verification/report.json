@@ -1,0 +1,677 @@
+{
+  "checks": [
+    {
+      "group": "Dimensions",
+      "name": "Shed width (outer face of the structure)",
+      "expected": "80 ft",
+      "actual": "80 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Shed length (outer face of the end frames)",
+      "expected": "160 ft",
+      "actual": "160 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Portal frames",
+      "expected": "11 at ≈ 16 ft",
+      "actual": "11 at 15.96 ft",
+      "ok": true,
+      "note": "bay spacing estimated"
+    },
+    {
+      "group": "Dimensions",
+      "name": "Eave height (top of side columns)",
+      "expected": "≈ 20 ft",
+      "actual": "20.00 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Ridge height (top of fabric)",
+      "expected": "≈ 33.00 ft + fabric",
+      "actual": "33.48 ft",
+      "ok": true,
+      "note": "estimated (roof pitch)"
+    },
+    {
+      "group": "Dimensions",
+      "name": "Main stage width",
+      "expected": "60 ft exactly",
+      "actual": "60 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Main stage centred on the walkway",
+      "expected": "centre x = 0",
+      "actual": "x = 0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Stage depth / height",
+      "expected": "≈ 24 / 4 ft",
+      "actual": "24 / 4 ft",
+      "ok": true,
+      "note": "estimated"
+    },
+    {
+      "group": "Dimensions",
+      "name": "Side LED wall left",
+      "expected": "8 × 6 ft",
+      "actual": "8 × 6 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Side LED wall right",
+      "expected": "8 × 6 ft",
+      "actual": "8 × 6 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Number of side LED walls",
+      "expected": "2",
+      "actual": "2",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Professional speakers",
+      "expected": "6",
+      "actual": "6",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Red carpet fits within the footprint",
+      "expected": "≤ 80 × 160 ft",
+      "actual": "80 × 160 ft",
+      "ok": true,
+      "note": "size adjustable (CARPET in layout.js)"
+    },
+    {
+      "group": "Screens",
+      "name": "Side LED left: faces the audience, turned inward",
+      "expected": "normal toward +Z and the centre",
+      "actual": "(0.34, 0.94) · 20° inward",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Side LED left: ground-supported (nothing hung from the shed)",
+      "expected": "stand on the stage deck (y = 4 ft)",
+      "actual": "base y = 3.97 ft, top 16.89 ft (lining 23.63 ft)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Side LED left: screen above head height",
+      "expected": "≥ 7 ft above the floor",
+      "actual": "9.5–15.5 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Side LED right: faces the audience, turned inward",
+      "expected": "normal toward +Z and the centre",
+      "actual": "(-0.34, 0.94) · 20° inward",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Side LED right: ground-supported (nothing hung from the shed)",
+      "expected": "stand on the stage deck (y = 4 ft)",
+      "actual": "base y = 3.97 ft, top 16.89 ft (lining 23.63 ft)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Side LED right: screen above head height",
+      "expected": "≥ 7 ft above the floor",
+      "actual": "9.5–15.5 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Delay screen left: faces the audience, turned inward",
+      "expected": "normal toward +Z and the centre",
+      "actual": "(0.3, 0.96) · 17° inward",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Delay screen left: ground-supported (nothing hung from the shed)",
+      "expected": "stand on the floor (y = 0 ft)",
+      "actual": "base y = -0.03 ft, top 14.89 ft (lining 22.58 ft)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Delay screen left: screen above head height",
+      "expected": "≥ 7 ft above the floor",
+      "actual": "7.5–13.5 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Delay screen right: faces the audience, turned inward",
+      "expected": "normal toward +Z and the centre",
+      "actual": "(-0.3, 0.96) · 17° inward",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Delay screen right: ground-supported (nothing hung from the shed)",
+      "expected": "stand on the floor (y = 0 ft)",
+      "actual": "base y = -0.03 ft, top 14.89 ft (lining 22.58 ft)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Delay screen right: screen above head height",
+      "expected": "≥ 7 ft above the floor",
+      "actual": "7.5–13.5 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Screens",
+      "name": "Delay screens present (client request)",
+      "expected": "2 × ≈ 8 × 6 ft",
+      "actual": "8 × 6, 8 × 6",
+      "ok": true,
+      "note": "estimated size, mid-hall"
+    },
+    {
+      "group": "Integrity",
+      "name": "Walkway detector self-test (test box placed in the walkway)",
+      "expected": "1 object caught",
+      "actual": "1 (probe ×1)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Chair count: rendered = computed layout",
+      "expected": "1528",
+      "actual": "1528 (all 2 chair meshes agree)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Capacity target ≈ 1,500",
+      "expected": "1,500 ± 5 %",
+      "actual": "1,528",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Lateral spacing (centre to centre)",
+      "expected": "1.5–2 ft",
+      "actual": "1.55–1.55 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Row pitch / clear between rows",
+      "expected": "≥ 2.6 ft / ≥ 12\"",
+      "actual": "2.6 ft / 13.6\" (chair 1.45 × 1.47 ft)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "No chair overlaps another chair",
+      "expected": "0",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Two symmetrical blocks (left / right)",
+      "expected": "mirror images",
+      "actual": "764 / 764, mirrored",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Central walkway: chair-free width",
+      "expected": "≥ 10 ft, continuous",
+      "actual": "10.01 ft, from -47.6 to 80",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Central walkway: nothing physical inside it",
+      "expected": "0 objects (chairs, speakers, screens, décor, desk)",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Side aisles clear (to the column zone)",
+      "expected": "≥ 3.5 ft",
+      "actual": "3.73 ft at the chairs, 3.62 ft at the speakers, 3.82 ft at the delay stands",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Cross aisles",
+      "expected": "2 × ≥ 3.9 ft clear",
+      "actual": "4.03 ft, 4.03 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Chairs inside the shed, clear of the columns",
+      "expected": "0",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Chairs clear of stage, truss, speakers, LED screens, FOH & flowers",
+      "expected": "0 clashes",
+      "actual": "0",
+      "ok": true,
+      "note": "speaker tripod radius 1.87 ft measured; screen stands tested in their own (rotated) frame"
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Front row clear of the stage and steps",
+      "expected": "≥ 8 ft from the stage front",
+      "actual": "8.02 ft (3.62 ft from the steps)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout A",
+      "name": "Entrance foyer behind the last row",
+      "expected": "≥ 10 ft",
+      "actual": "10.11 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Chair count: rendered = computed layout",
+      "expected": "1564",
+      "actual": "1564 (all 2 chair meshes agree)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Capacity target ≈ 2,000 \"if feasible\"",
+      "expected": "maximum that fits; 2,000 only if it fits",
+      "actual": "1,564 = the maximum (grid 1634 − 70 at equipment); 2,000 does not fit",
+      "ok": true,
+      "note": "see CAPACITY.md"
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Lateral spacing (centre to centre)",
+      "expected": "1.5–2 ft",
+      "actual": "1.5–1.5 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Row pitch / clear between rows",
+      "expected": "≥ 2.5 ft / ≥ 12\"",
+      "actual": "2.5 ft / 12.4\" (chair 1.45 × 1.47 ft)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "No chair overlaps another chair",
+      "expected": "0",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Two symmetrical blocks (left / right)",
+      "expected": "mirror images",
+      "actual": "782 / 782, mirrored",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Central walkway: chair-free width",
+      "expected": "≥ 10 ft, continuous",
+      "actual": "10.01 ft, from -47.6 to 80",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Central walkway: nothing physical inside it",
+      "expected": "0 objects (chairs, speakers, screens, décor, desk)",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Side aisles clear (to the column zone)",
+      "expected": "≥ 3.5 ft",
+      "actual": "4.63 ft at the chairs, 3.62 ft at the speakers, 3.82 ft at the delay stands",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Cross aisles",
+      "expected": "2 × ≥ 3.9 ft clear",
+      "actual": "4.03 ft, 4.03 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Chairs inside the shed, clear of the columns",
+      "expected": "0",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Chairs clear of stage, truss, speakers, LED screens, FOH & flowers",
+      "expected": "0 clashes",
+      "actual": "0",
+      "ok": true,
+      "note": "speaker tripod radius 1.87 ft measured; screen stands tested in their own (rotated) frame"
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Front row clear of the stage and steps",
+      "expected": "≥ 8 ft from the stage front",
+      "actual": "8.02 ft (3.62 ft from the steps)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Seating, Layout B",
+      "name": "Entrance foyer behind the last row",
+      "expected": "≥ 10 ft",
+      "actual": "11.51 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Rig & AV",
+      "name": "Stage truss below the ceiling lining",
+      "expected": "< 20.74 ft (lining over the truss)",
+      "actual": "19.07 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Rig & AV",
+      "name": "Truss towers beside the 60 ft stage",
+      "expected": "towers outside ±30 ft",
+      "actual": "±32 ft (inner face ±31.3)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Rig & AV",
+      "name": "Central LED below the truss",
+      "expected": "< 17.6 ft",
+      "actual": "17 ft",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Rig & AV",
+      "name": "Speakers inside the shed, out of the side aisles",
+      "expected": "0 outside",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Integrity",
+      "name": "No NaN / infinite vertex positions",
+      "expected": "0 meshes",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Integrity",
+      "name": "Valid vertex normals",
+      "expected": "0 meshes",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Integrity",
+      "name": "Every mesh has a material",
+      "expected": "0 missing",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Integrity",
+      "name": "All required model parts present",
+      "expected": "19 parts",
+      "actual": "19 present",
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "layouts": {
+    "A": {
+      "count": 1528,
+      "left": 764,
+      "right": 764,
+      "rows": 42,
+      "perSide": 19,
+      "seatPitch": 1.55,
+      "rowPitch": 2.6,
+      "removed": 68,
+      "walkway": 10.01,
+      "sideAisle": 3.73,
+      "crossAisles": [
+        4.03,
+        4.03
+      ],
+      "chairBox": [
+        1.45,
+        1.47,
+        3.28
+      ]
+    },
+    "B": {
+      "count": 1564,
+      "left": 782,
+      "right": 782,
+      "rows": 43,
+      "perSide": 19,
+      "seatPitch": 1.5,
+      "rowPitch": 2.5,
+      "removed": 70,
+      "walkway": 10.01,
+      "sideAisle": 4.63,
+      "crossAisles": [
+        4.03,
+        4.03
+      ],
+      "chairBox": [
+        1.45,
+        1.47,
+        3.28
+      ]
+    }
+  },
+  "screens": [
+    {
+      "id": "ledLeft",
+      "kind": "side",
+      "centre": [
+        -23.3,
+        12.5,
+        -58.49
+      ],
+      "normal": [
+        0.34,
+        0,
+        0.94
+      ],
+      "standBase": 3.97,
+      "screenBottom": 9.5,
+      "top": 16.89
+    },
+    {
+      "id": "ledRight",
+      "kind": "side",
+      "centre": [
+        23.3,
+        12.5,
+        -58.49
+      ],
+      "normal": [
+        -0.34,
+        0,
+        0.94
+      ],
+      "standBase": 3.97,
+      "screenBottom": 9.5,
+      "top": 16.89
+    },
+    {
+      "id": "delayLeft",
+      "kind": "delay",
+      "centre": [
+        -27.7,
+        10.5,
+        13.01
+      ],
+      "normal": [
+        0.3,
+        0,
+        0.96
+      ],
+      "standBase": -0.03,
+      "screenBottom": 7.5,
+      "top": 14.89
+    },
+    {
+      "id": "delayRight",
+      "kind": "delay",
+      "centre": [
+        27.7,
+        10.5,
+        13.01
+      ],
+      "normal": [
+        -0.3,
+        0,
+        0.96
+      ],
+      "standBase": -0.03,
+      "screenBottom": 7.5,
+      "top": 14.89
+    }
+  ],
+  "stats": {
+    "meshes": 141,
+    "instanced": 35,
+    "triangles": 2479088,
+    "vertices": 3567846,
+    "materials": [
+      "MeshBasicMaterial",
+      "MeshBasicMaterial:glow-amber",
+      "MeshBasicMaterial:glow-bulb",
+      "MeshBasicMaterial:glow-ledFeed",
+      "MeshBasicMaterial:glow-ledMain",
+      "MeshBasicMaterial:glow-ledSide",
+      "MeshBasicMaterial:glow-warm",
+      "MeshBasicMaterial:glow-wash",
+      "MeshBasicMaterial:glow-white",
+      "MeshStandardMaterial",
+      "MeshStandardMaterial:alu",
+      "MeshStandardMaterial:aluPainted",
+      "MeshStandardMaterial:black",
+      "MeshStandardMaterial:blackGloss",
+      "MeshStandardMaterial:cable",
+      "MeshStandardMaterial:carpet",
+      "MeshStandardMaterial:chairCover",
+      "MeshStandardMaterial:chairSeat",
+      "MeshStandardMaterial:columnWrap",
+      "MeshStandardMaterial:drape",
+      "MeshStandardMaterial:flower",
+      "MeshStandardMaterial:foliage",
+      "MeshStandardMaterial:gold",
+      "MeshStandardMaterial:grille",
+      "MeshStandardMaterial:leaf",
+      "MeshStandardMaterial:ledFrame",
+      "MeshStandardMaterial:lining",
+      "MeshStandardMaterial:masking",
+      "MeshStandardMaterial:paving",
+      "MeshStandardMaterial:pvc",
+      "MeshStandardMaterial:speakerCone",
+      "MeshStandardMaterial:stageCarpet",
+      "MeshStandardMaterial:steel",
+      "MeshStandardMaterial:trunk",
+      "MeshStandardMaterial:truss",
+      "MeshStandardMaterial:urn",
+      "MeshStandardMaterial:velvet",
+      "MeshStandardMaterial:wall",
+      "MeshStandardMaterial:wallCap",
+      "ShaderMaterial"
+    ],
+    "flowers": 4752,
+    "chairsDefault": 1528
+  },
+  "summary": {
+    "passed": 63,
+    "total": 63,
+    "at": "2026-12-07T19:42:47.837Z"
+  }
+}

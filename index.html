@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#150c0e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PVC Event Shed 3D" />
+    <meta name="description" content="Interactive 3D PVC event shed: 80 × 160 ft white PVC shed with red carpet, 40 ft stage, LED walls, six-speaker audio and event seating." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>PVC Event Shed · Interactive 3D</title>
+    <style>
+      html,body{margin:0;height:100%;background:#150c0e;overflow:hidden}
+      #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+        background:radial-gradient(120% 90% at 50% 40%,#3a1218 0%,#1a0b0e 60%,#0b0506 100%);color:#e9d6a8;
+        font-family:Georgia,'Times New Roman',serif;letter-spacing:.32em;font-size:13px;text-transform:uppercase;z-index:50}
+      #boot .bar{width:180px;height:1px;background:rgba(233,214,168,.2);overflow:hidden}
+      #boot .bar i{display:block;height:100%;width:30%;background:#e9d6a8;animation:b 1.2s ease-in-out infinite}
+      @keyframes b{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+    </style>
+  </head>
+  <body>
+    <div id="boot"><div>PVC Event Shed</div><div class="bar"><i></i></div></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "objects": 85,
+  "materials": 52,
+  "triangles": 1148418,
+  "objects_with_nan": 0,
+  "structure_ft": {
+    "width_x": 80.0,
+    "length_y": 160.0,
+    "height_z": 33.55
+  },
+  "stage_ft": {
+    "width_x": 60.0,
+    "centre_x": 0.0
+  },
+  "screens": [
+    "delayLeft",
+    "delayRight",
+    "ledLeft",
+    "ledRight"
+  ],
+  "layout_A": {
+    "chairs_counted": 1528,
+    "chairs_expected": 1528,
+    "match": true,
+    "walkway_clear_ft": 10.01,
+    "walkway_ok": true
+  },
+  "layout_B": {
+    "chairs_counted": 1564,
+    "chairs_expected": 1564,
+    "match": true,
+    "walkway_clear_ft": 10.01,
+    "walkway_ok": true,
+    "structure_ft": {
+      "width_x": 80.0,
+      "length_y": 160.0
+    }
+  },
+  "ok": true,
+  "saved": "C:\\Users\\KST\\Downloads\\praba\\PVC_Event_Shed\\model\\pvc-event-shed.blend"
+}

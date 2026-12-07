@@ -1,0 +1,134 @@
+{
+  "areas": {
+    "floor": 12800,
+    "stageZone": 2240,
+    "front": 640,
+    "foyer": 800,
+    "band": 114,
+    "colZone": 435.4799999999992,
+    "sideAisles": 798,
+    "walkway": 1140,
+    "blocks": 6746.52,
+    "cross": 473.44000000000005,
+    "net": 6273.08
+  },
+  "layouts": {
+    "A": {
+      "count": 1528,
+      "left": 764,
+      "right": 764,
+      "rows": 42,
+      "perSide": 19,
+      "removed": 68,
+      "stats": {
+        "seatPitch": 1.55,
+        "rowPitch": 2.6,
+        "rowClear": 1.1,
+        "rows": 42,
+        "perRowFull": 38,
+        "grid": 1596,
+        "walkway": 10,
+        "sideAisle": 3.730000000000004,
+        "firstRowFront": -44,
+        "lastRowBack": 69.9,
+        "zStart": -44,
+        "zEnd": 70,
+        "blockWidth": 29.360000000000003,
+        "blockDepth": 113.9
+      }
+    },
+    "B": {
+      "count": 1564,
+      "left": 782,
+      "right": 782,
+      "rows": 43,
+      "perSide": 19,
+      "removed": 70,
+      "stats": {
+        "seatPitch": 1.5,
+        "rowPitch": 2.5,
+        "rowClear": 1,
+        "rows": 43,
+        "perRowFull": 38,
+        "grid": 1634,
+        "walkway": 10,
+        "sideAisle": 4.63000000000001,
+        "firstRowFront": -44,
+        "lastRowBack": 68.5,
+        "zStart": -44,
+        "zEnd": 70,
+        "blockWidth": 28.459999999999997,
+        "blockDepth": 112.5
+      }
+    }
+  },
+  "whatIf": [
+    {
+      "scenario": "Layout B as designed",
+      "chairs": 1564,
+      "verdict": "Recommended maximum."
+    },
+    {
+      "scenario": "B with no cross aisles",
+      "chairs": 1680,
+      "verdict": "Rejected: 46-row blocks ≈ 114 ft deep with no way across; slow evacuation."
+    },
+    {
+      "scenario": "B with no cross aisles, 2 ft side aisles",
+      "chairs": 1760,
+      "verdict": "Rejected: side aisles too narrow for exit flow along the columns."
+    },
+    {
+      "scenario": "B with 2.25 ft rows (≈ 9\" clear)",
+      "chairs": 1748,
+      "verdict": "Rejected: below the 12\" minimum clear between rows."
+    },
+    {
+      "scenario": "B with 6 ft walkway",
+      "chairs": 1732,
+      "verdict": "Rejected: the brief fixes the walkway at 10 ft."
+    },
+    {
+      "scenario": "All of the above at once",
+      "chairs": 2150,
+      "verdict": "Rejected: breaks every circulation rule."
+    }
+  ],
+  "grid": [
+    {
+      "3": 1306,
+      "seatPitch": 1.5,
+      "2.5": 1564,
+      "2.6": 1536,
+      "2.75": 1422
+    },
+    {
+      "3": 1238,
+      "seatPitch": 1.6,
+      "2.5": 1482,
+      "2.6": 1454,
+      "2.75": 1346
+    },
+    {
+      "3": 1168,
+      "seatPitch": 1.75,
+      "2.5": 1396,
+      "2.6": 1364,
+      "2.75": 1268
+    },
+    {
+      "3": 1028,
+      "seatPitch": 2,
+      "2.5": 1228,
+      "2.6": 1208,
+      "2.75": 1118
+    }
+  ],
+  "twoThousand": {
+    "rowsNeeded": 55,
+    "depthNeeded": 142.5,
+    "depthAvailable": 114,
+    "areaNeeded": 7500,
+    "areaAvailable": 6273.08
+  }
+}
