@@ -2,7 +2,7 @@
 Independent check of the exported model files (no browser, no Blender): reads the GLB binary
 buffers and the USDZ geometry directly and confirms they carry the revised geometry.
 
-  GLB  (A and B): structure 80 x 160 ft, stage 60 ft wide and centred, chair count (one welded
+  GLB  (A and B): structure 80 x 160 ft, stage 40 ft wide and centred, chair count (one welded
                   seat island per chair), chair-free 10 ft walkway, nothing physical in the walkway
   USDZ (A and B): chair count from the AR seat mesh, chair-free walkway
 
@@ -98,7 +98,7 @@ def check_glb(lid):
         'chairs': chairs, 'chairs_expected': CAP['layouts'][lid]['count'],
         'walkway_chair_free_ft': round(walk_chairs, 3), 'walkway_intrusions': inside,
     }
-    r['ok'] = (abs(r['structure_ft'][0] - 80) < 0.05 and abs(r['structure_ft'][1] - 160) < 0.05 and abs(r['stage_width_ft'] - 60) < 0.01
+    r['ok'] = (abs(r['structure_ft'][0] - 80) < 0.05 and abs(r['structure_ft'][1] - 160) < 0.05 and abs(r['stage_width_ft'] - 40) < 0.01
                and abs(r['stage_centre_x']) < 0.01 and chairs == r['chairs_expected'] and walk_chairs >= 10 - 1e-3 and not inside)
     return r
 

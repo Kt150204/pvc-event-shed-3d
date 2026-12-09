@@ -26,25 +26,25 @@
     },
     {
       "group": "Dimensions",
-      "name": "Eave height (top of side columns)",
-      "expected": "≈ 20 ft",
-      "actual": "20.00 ft",
+      "name": "Shed height: eave (top of side columns)",
+      "expected": "18 ft",
+      "actual": "18.00 ft",
       "ok": true,
       "note": ""
     },
     {
       "group": "Dimensions",
       "name": "Ridge height (top of fabric)",
-      "expected": "≈ 33.00 ft + fabric",
-      "actual": "33.48 ft",
+      "expected": "≈ 31.00 ft + fabric",
+      "actual": "31.48 ft",
       "ok": true,
       "note": "estimated (roof pitch)"
     },
     {
       "group": "Dimensions",
       "name": "Main stage width",
-      "expected": "60 ft exactly",
-      "actual": "60 ft",
+      "expected": "40 ft exactly",
+      "actual": "40 ft",
       "ok": true,
       "note": ""
     },
@@ -58,11 +58,35 @@
     },
     {
       "group": "Dimensions",
-      "name": "Stage depth / height",
-      "expected": "≈ 24 / 4 ft",
-      "actual": "24 / 4 ft",
+      "name": "Main stage height",
+      "expected": "4 ft",
+      "actual": "4 ft (deck top 4 ft)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Stage depth",
+      "expected": "≈ 24 ft",
+      "actual": "24 ft",
       "ok": true,
       "note": "estimated"
+    },
+    {
+      "group": "Dimensions",
+      "name": "Lighting truss height",
+      "expected": "16 ft",
+      "actual": "16.07 ft",
+      "ok": true,
+      "note": "top of the box truss (rod radius included)"
+    },
+    {
+      "group": "Dimensions",
+      "name": "Entrance closed up to the pathway",
+      "expected": "wall to ±40 ft, doorway = pathway (30 ft)",
+      "actual": "wall -40 … 40 ft, doorway 30 ft, 16.75 ft high",
+      "ok": true,
+      "note": ""
     },
     {
       "group": "Dimensions",
@@ -90,9 +114,25 @@
     },
     {
       "group": "Dimensions",
-      "name": "Professional speakers",
-      "expected": "6",
-      "actual": "6",
+      "name": "PA: flown line arrays (\"hanging DJ boxes\")",
+      "expected": "2 × 6 cabinets",
+      "actual": "6 + 6 cabinets",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "PA: ground stacks at the stage front",
+      "expected": "2 × (2 subs + top)",
+      "actual": "2 stacks",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Dimensions",
+      "name": "Side-fill and delay speakers on tripods",
+      "expected": "4",
+      "actual": "4",
       "ok": true,
       "note": ""
     },
@@ -114,17 +154,17 @@
     },
     {
       "group": "Screens",
-      "name": "Side LED left: ground-supported (nothing hung from the shed)",
-      "expected": "stand on the stage deck (y = 4 ft)",
-      "actual": "base y = 3.97 ft, top 16.89 ft (lining 23.63 ft)",
+      "name": "Side LED left: on its own 4 ft stage, no truss",
+      "expected": "deck top 4 ft on the floor, 0 truss parts",
+      "actual": "deck 0–4 ft (10.94 × 7.66 ft box), 0 truss parts",
       "ok": true,
       "note": ""
     },
     {
       "group": "Screens",
-      "name": "Side LED left: screen above head height",
-      "expected": "≥ 7 ft above the floor",
-      "actual": "9.5–15.5 ft",
+      "name": "Side LED left: screen sits on the stage",
+      "expected": "bottom ≥ 4 ft",
+      "actual": "4.4–10.4 ft",
       "ok": true,
       "note": ""
     },
@@ -138,17 +178,17 @@
     },
     {
       "group": "Screens",
-      "name": "Side LED right: ground-supported (nothing hung from the shed)",
-      "expected": "stand on the stage deck (y = 4 ft)",
-      "actual": "base y = 3.97 ft, top 16.89 ft (lining 23.63 ft)",
+      "name": "Side LED right: on its own 4 ft stage, no truss",
+      "expected": "deck top 4 ft on the floor, 0 truss parts",
+      "actual": "deck 0–4 ft (10.94 × 7.66 ft box), 0 truss parts",
       "ok": true,
       "note": ""
     },
     {
       "group": "Screens",
-      "name": "Side LED right: screen above head height",
-      "expected": "≥ 7 ft above the floor",
-      "actual": "9.5–15.5 ft",
+      "name": "Side LED right: screen sits on the stage",
+      "expected": "bottom ≥ 4 ft",
+      "actual": "4.4–10.4 ft",
       "ok": true,
       "note": ""
     },
@@ -162,17 +202,17 @@
     },
     {
       "group": "Screens",
-      "name": "Delay screen left: ground-supported (nothing hung from the shed)",
-      "expected": "stand on the floor (y = 0 ft)",
-      "actual": "base y = -0.03 ft, top 14.89 ft (lining 22.58 ft)",
+      "name": "Delay screen left: on its own 4 ft stage, no truss",
+      "expected": "deck top 4 ft on the floor, 0 truss parts",
+      "actual": "deck 0–4 ft (10.88 × 7.25 ft box), 0 truss parts",
       "ok": true,
       "note": ""
     },
     {
       "group": "Screens",
-      "name": "Delay screen left: screen above head height",
-      "expected": "≥ 7 ft above the floor",
-      "actual": "7.5–13.5 ft",
+      "name": "Delay screen left: screen sits on the stage",
+      "expected": "bottom ≥ 4 ft",
+      "actual": "4.4–10.4 ft",
       "ok": true,
       "note": ""
     },
@@ -186,17 +226,17 @@
     },
     {
       "group": "Screens",
-      "name": "Delay screen right: ground-supported (nothing hung from the shed)",
-      "expected": "stand on the floor (y = 0 ft)",
-      "actual": "base y = -0.03 ft, top 14.89 ft (lining 22.58 ft)",
+      "name": "Delay screen right: on its own 4 ft stage, no truss",
+      "expected": "deck top 4 ft on the floor, 0 truss parts",
+      "actual": "deck 0–4 ft (10.88 × 7.25 ft box), 0 truss parts",
       "ok": true,
       "note": ""
     },
     {
       "group": "Screens",
-      "name": "Delay screen right: screen above head height",
-      "expected": "≥ 7 ft above the floor",
-      "actual": "7.5–13.5 ft",
+      "name": "Delay screen right: screen sits on the stage",
+      "expected": "bottom ≥ 4 ft",
+      "actual": "4.4–10.4 ft",
       "ok": true,
       "note": ""
     },
@@ -219,8 +259,8 @@
     {
       "group": "Seating, Layout A",
       "name": "Chair count: rendered = computed layout",
-      "expected": "1528",
-      "actual": "1528 (all 2 chair meshes agree)",
+      "expected": "1530",
+      "actual": "1530 (all 2 chair meshes agree)",
       "ok": true,
       "note": ""
     },
@@ -228,7 +268,7 @@
       "group": "Seating, Layout A",
       "name": "Capacity target ≈ 1,500",
       "expected": "1,500 ± 5 %",
-      "actual": "1,528",
+      "actual": "1,530",
       "ok": true,
       "note": ""
     },
@@ -260,7 +300,7 @@
       "group": "Seating, Layout A",
       "name": "Two symmetrical blocks (left / right)",
       "expected": "mirror images",
-      "actual": "764 / 764, mirrored",
+      "actual": "765 / 765, mirrored",
       "ok": true,
       "note": ""
     },
@@ -284,7 +324,7 @@
       "group": "Seating, Layout A",
       "name": "Side aisles clear (to the column zone)",
       "expected": "≥ 3.5 ft",
-      "actual": "3.73 ft at the chairs, 3.62 ft at the speakers, 3.82 ft at the delay stands",
+      "actual": "3.73 ft at the chairs, 3.62 ft at the speakers, 3.55 ft at the screen stages",
       "ok": true,
       "note": ""
     },
@@ -310,7 +350,7 @@
       "expected": "0 clashes",
       "actual": "0",
       "ok": true,
-      "note": "speaker tripod radius 1.87 ft measured; screen stands tested in their own (rotated) frame"
+      "note": "speaker tripod radius 1.87 ft measured; screen stages tested in their own (rotated) frame"
     },
     {
       "group": "Seating, Layout A",
@@ -331,8 +371,8 @@
     {
       "group": "Seating, Layout B",
       "name": "Chair count: rendered = computed layout",
-      "expected": "1564",
-      "actual": "1564 (all 2 chair meshes agree)",
+      "expected": "1570",
+      "actual": "1570 (all 2 chair meshes agree)",
       "ok": true,
       "note": ""
     },
@@ -340,7 +380,7 @@
       "group": "Seating, Layout B",
       "name": "Capacity target ≈ 2,000 \"if feasible\"",
       "expected": "maximum that fits; 2,000 only if it fits",
-      "actual": "1,564 = the maximum (grid 1634 − 70 at equipment); 2,000 does not fit",
+      "actual": "1,570 = the maximum (grid 1634 − 64 at equipment); 2,000 does not fit",
       "ok": true,
       "note": "see CAPACITY.md"
     },
@@ -372,7 +412,7 @@
       "group": "Seating, Layout B",
       "name": "Two symmetrical blocks (left / right)",
       "expected": "mirror images",
-      "actual": "782 / 782, mirrored",
+      "actual": "785 / 785, mirrored",
       "ok": true,
       "note": ""
     },
@@ -396,7 +436,7 @@
       "group": "Seating, Layout B",
       "name": "Side aisles clear (to the column zone)",
       "expected": "≥ 3.5 ft",
-      "actual": "4.63 ft at the chairs, 3.62 ft at the speakers, 3.82 ft at the delay stands",
+      "actual": "4.63 ft at the chairs, 3.62 ft at the speakers, 3.55 ft at the screen stages",
       "ok": true,
       "note": ""
     },
@@ -422,7 +462,7 @@
       "expected": "0 clashes",
       "actual": "0",
       "ok": true,
-      "note": "speaker tripod radius 1.87 ft measured; screen stands tested in their own (rotated) frame"
+      "note": "speaker tripod radius 1.87 ft measured; screen stages tested in their own (rotated) frame"
     },
     {
       "group": "Seating, Layout B",
@@ -443,24 +483,56 @@
     {
       "group": "Rig & AV",
       "name": "Stage truss below the ceiling lining",
-      "expected": "< 20.74 ft (lining over the truss)",
-      "actual": "19.07 ft",
+      "expected": "< 21.07 ft (lining over the truss)",
+      "actual": "16.07 ft",
       "ok": true,
       "note": ""
     },
     {
       "group": "Rig & AV",
-      "name": "Truss towers beside the 60 ft stage",
-      "expected": "towers outside ±30 ft",
-      "actual": "±32 ft (inner face ±31.3)",
+      "name": "Flown line arrays hang from the truss beam",
+      "expected": "hoists at the chord (14.6 ft), on the front beam z -53",
+      "actual": "arrayL top 14.55 ft, z -53.22; arrayR top 14.55 ft, z -53.22",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Rig & AV",
+      "name": "Line arrays outside the stage edge, above head height, clear of the moving heads",
+      "expected": "|x| > 20 ft, bottom ≥ 7 ft, 0 clashes",
+      "actual": "arrayL |x| 20.07–22.98 ft, bottom 7.38 ft; arrayR |x| 20.07–22.98 ft, bottom 7.38 ft, 0 clashes",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Rig & AV",
+      "name": "Ground stacks on the floor at the stage-front corners",
+      "expected": "base 0 ft, in front of the deck (z > -52), outside the steps",
+      "actual": "stackL x -23.32…-20.68, z -51.06…-48.31, 6.1 ft high; stackR x 20.68…23.32, z -51.06…-48.31, 6.1 ft high",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Rig & AV",
+      "name": "Side screen stages beside the main stage, clear of the truss and PA",
+      "expected": "0 overlaps",
+      "actual": "0",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Rig & AV",
+      "name": "Truss towers beside the 40 ft stage",
+      "expected": "towers outside ±20 ft",
+      "actual": "±24 ft (inner face ±23.3)",
       "ok": true,
       "note": ""
     },
     {
       "group": "Rig & AV",
       "name": "Central LED below the truss",
-      "expected": "< 17.6 ft",
-      "actual": "17 ft",
+      "expected": "< 14.6 ft",
+      "actual": "14 ft",
       "ok": true,
       "note": ""
     },
@@ -499,22 +571,22 @@
     {
       "group": "Integrity",
       "name": "All required model parts present",
-      "expected": "19 parts",
-      "actual": "19 present",
+      "expected": "22 parts",
+      "actual": "22 present",
       "ok": true,
       "note": ""
     }
   ],
   "layouts": {
     "A": {
-      "count": 1528,
-      "left": 764,
-      "right": 764,
+      "count": 1530,
+      "left": 765,
+      "right": 765,
       "rows": 42,
       "perSide": 19,
       "seatPitch": 1.55,
       "rowPitch": 2.6,
-      "removed": 68,
+      "removed": 66,
       "walkway": 10.01,
       "sideAisle": 3.73,
       "crossAisles": [
@@ -528,14 +600,14 @@
       ]
     },
     "B": {
-      "count": 1564,
-      "left": 782,
-      "right": 782,
+      "count": 1570,
+      "left": 785,
+      "right": 785,
       "rows": 43,
       "perSide": 19,
       "seatPitch": 1.5,
       "rowPitch": 2.5,
-      "removed": 70,
+      "removed": 64,
       "walkway": 10.01,
       "sideAisle": 4.63,
       "crossAisles": [
@@ -554,76 +626,76 @@
       "id": "ledLeft",
       "kind": "side",
       "centre": [
-        -23.3,
-        12.5,
-        -58.49
+        -28.39,
+        7.4,
+        -55.71
       ],
       "normal": [
         0.34,
         0,
         0.94
       ],
-      "standBase": 3.97,
-      "screenBottom": 9.5,
-      "top": 16.89
+      "standBase": 0,
+      "screenBottom": 4.4,
+      "top": 10.6
     },
     {
       "id": "ledRight",
       "kind": "side",
       "centre": [
-        23.3,
-        12.5,
-        -58.49
+        28.39,
+        7.4,
+        -55.71
       ],
       "normal": [
         -0.34,
         0,
         0.94
       ],
-      "standBase": 3.97,
-      "screenBottom": 9.5,
-      "top": 16.89
+      "standBase": 0,
+      "screenBottom": 4.4,
+      "top": 10.6
     },
     {
       "id": "delayLeft",
       "kind": "delay",
       "centre": [
-        -27.7,
-        10.5,
-        13.01
+        -28.61,
+        7.4,
+        13.3
       ],
       "normal": [
         0.3,
         0,
         0.96
       ],
-      "standBase": -0.03,
-      "screenBottom": 7.5,
-      "top": 14.89
+      "standBase": 0,
+      "screenBottom": 4.4,
+      "top": 10.6
     },
     {
       "id": "delayRight",
       "kind": "delay",
       "centre": [
-        27.7,
-        10.5,
-        13.01
+        28.61,
+        7.4,
+        13.3
       ],
       "normal": [
         -0.3,
         0,
         0.96
       ],
-      "standBase": -0.03,
-      "screenBottom": 7.5,
-      "top": 14.89
+      "standBase": 0,
+      "screenBottom": 4.4,
+      "top": 10.6
     }
   ],
   "stats": {
-    "meshes": 141,
-    "instanced": 35,
-    "triangles": 2479088,
-    "vertices": 3567846,
+    "meshes": 158,
+    "instanced": 49,
+    "triangles": 2020336,
+    "vertices": 3277420,
     "materials": [
       "MeshBasicMaterial",
       "MeshBasicMaterial:glow-amber",
@@ -666,12 +738,12 @@
       "MeshStandardMaterial:wallCap",
       "ShaderMaterial"
     ],
-    "flowers": 4752,
-    "chairsDefault": 1528
+    "flowers": 3012,
+    "chairsDefault": 1530
   },
   "summary": {
-    "passed": 63,
-    "total": 63,
-    "at": "2026-12-07T19:42:47.837Z"
+    "passed": 72,
+    "total": 72,
+    "at": "2026-12-09T15:39:06.282Z"
   }
 }

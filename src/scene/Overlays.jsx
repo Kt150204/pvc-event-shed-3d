@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Html, Line } from '@react-three/drei'
 import { useStore } from '../store'
-import { CARPET, COLUMN_ZONE, LED_DELAY, LED_DELAYS, LED_MAIN, LED_SIDE, LED_SIDES, SECTIONS, SECTION_BY_ID, SHED, SHED_HALF_L, SHED_HALF_W, STAGE, WALKWAY, ridgeHeight, seatingLayout } from '../config/layout'
+import { CARPET, COLUMN_ZONE, TRUSS, LED_DELAY, LED_DELAYS, LED_MAIN, LED_SIDE, LED_SIDES, SECTIONS, SECTION_BY_ID, SHED, SHED_HALF_L, SHED_HALF_W, STAGE, WALKWAY, ridgeHeight, seatingLayout } from '../config/layout'
 
 /* ---------------- Dimension line with label ---------------- */
 function Dim({ a, b, label, ok, tick = [0, 0, 1] }) {
@@ -37,7 +37,9 @@ export function Labels() {
       {/* confirmed */}
       <Dim a={[-W, 0.6, L + 6]} b={[W, 0.6, L + 6]} label={`${SHED.width} ft · shed width`} ok />
       <Dim a={[W + 6, 0.6, -L]} b={[W + 6, 0.6, L]} label={`${SHED.length} ft · shed length`} ok tick={[1, 0, 0]} />
-      <Dim a={[W + 3, 0, L + 3]} b={[W + 3, SHED.eaveHeight, L + 3]} label={`≈ ${SHED.eaveHeight} ft · eave height`} ok tick={[1, 0, 0]} />
+      <Dim a={[W + 3, 0, L + 3]} b={[W + 3, SHED.eaveHeight, L + 3]} label={`${SHED.eaveHeight} ft · eave height`} ok tick={[1, 0, 0]} />
+      <Dim a={[STAGE.width / 2 + 0.8, 0, zf + 0.5]} b={[STAGE.width / 2 + 0.8, STAGE.height, zf + 0.5]} label={`${STAGE.height} ft · stage height`} ok tick={[1, 0, 0]} />
+      <Dim a={[-TRUSS.x - 2, 0, TRUSS.zFront + 2.5]} b={[-TRUSS.x - 2, TRUSS.height, TRUSS.zFront + 2.5]} label={`${TRUSS.height} ft · truss`} ok tick={[1, 0, 0]} />
       <Dim a={[-STAGE.width / 2, STAGE.height + 0.4, zf + 6]} b={[STAGE.width / 2, STAGE.height + 0.4, zf + 6]} label={`${STAGE.width} ft · stage`} ok />
       {LED_SIDES.map((w) => (
         <Dim key={w.id} a={[w.x, LED_SIDE.bottom, w.z + 2]} b={[w.x, LED_SIDE.bottom + LED_SIDE.height, w.z + 2]} label={`${LED_SIDE.width} × ${LED_SIDE.height} ft LED`} ok tick={[1, 0, 0]} />

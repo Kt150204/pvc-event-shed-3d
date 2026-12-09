@@ -4,7 +4,7 @@ import { useStore } from '../store'
 import { G, M } from '../three/materials'
 import { drapeGeo } from '../three/assets'
 import { box, cyl, merge, safeNormals, xf } from '../three/util'
-import { BAY, BAYS, FRAME_Z, PITCH, SHED, SHED_HALF_L, SHED_HALF_W, ridgeHeight } from '../config/layout'
+import { BAY, BAYS, ENTRANCE, FRAME_Z, PITCH, SHED, SHED_HALF_L, SHED_HALF_W, ridgeHeight } from '../config/layout'
 import { Inst } from './common'
 
 /* ==================================================================
@@ -112,7 +112,19 @@ function gablePostsGeo() {
       parts.push(xf(box(1.2, 0.1, 0.9), { p: [x, 0.05, z + Math.sign(-z) * 0.25] }))
     }
   // eave-level tie beam across the open entrance gable (carries the gable triangle)
-  if (SHED.frontGable === 'open') parts.push(xf(box(SHED.width - CW, 0.62, CT), { p: [0, E - 0.31, FRAME_Z[BAYS]] }))
+  if (SHED.frontGable !== 'closed') parts.push(xf(box(SHED.width - CW, 0.62, CT), { p: [0, E - 0.31, FRAME_Z[BAYS]] }))
+  // 'door': the entrance wall is closed either side of a doorway as wide as the pathway; posts frame the doorway
+  if (SHED.frontGable === 'door') {
+    const zf = FRAME_Z[BAYS]
+    const xs = [ENTRANCE.opening / 2 + 0.28]
+    for (let k = 1; k <= n; k++) { const x = -HW + (k * SHED.width) / (n + 1); if (x > ENTRANCE.opening / 2 + 2) xs.push(x) }
+    for (const sx of [-1, 1]) for (const x0 of xs) {
+      const x = sx * x0
+      const h = E - 0.62
+      parts.push(xf(box(0.55, h, 0.34), { p: [x, h / 2, zf] }))
+      parts.push(xf(box(1.2, 0.1, 0.9), { p: [x, 0.05, zf - 0.25] }))
+    }
+  }
   return merge(parts)
 }
 
@@ -144,6 +156,18 @@ function roofSlopeGeo(s) {
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
   g.setIndex(idx)
   return safeNormals(g)
+}
+/** Closed entrance wall either side of the doorway (from the floor up to the gable panel). */
+function frontWallGeo() {
+  const parts = []
+  const h = E - 1.3 + 0.05
+  const w = HW - ENTRANCE.opening / 2
+  for (const sx of [-1, 1]) {
+    const g = new THREE.PlaneGeometry(w, h)
+    g.translate(sx * (ENTRANCE.opening / 2 + w / 2), h / 2, HL + 0.04)
+    parts.push(g)
+  }
+  return merge(parts)
 }
 /** Gable panel (XY polygon, feet UVs) at z. */
 function gableGeo(closed, z) {
@@ -283,6 +307,7 @@ export function Shed() {
       roofR: roofSlopeGeo(1),
       gableBack: gableGeo(true, -HL - 0.04),
       gableFront: gableGeo(SHED.frontGable === 'closed', HL + 0.04),
+      frontWall: SHED.frontGable === 'door' ? frontWallGeo() : null,
       valance: valanceGeo(),
       keder: kederGeo(),
       walls: SHED.sideWalls === 'closed' ? sideWallsGeo() : null,
@@ -300,7 +325,9 @@ export function Shed() {
   // tied-back sheer drapes either side of every column (open sides, reference look)
   const drapes = useMemo(() => {
     const w = BAY / 2 - 0.4, h = E - 1.4
-    const geo = { a: drapeGeo(w, h, { folds: 7, depth: 0.2, tie: 1, tieY: 0.32, pinch: 0.62 }), b: drapeGeo(w, h, { folds: 7, depth: 0.2, tie: -1, tieY: 0.32, pinch: 0.62 }) }
+    // tied back high (≈ 55 % of the height) and gathered tight to the column, so the opening between columns is tall and wide
+    const opt = { folds: 7, depth: 0.2, tieY: 0.55, pinch: 0.95, low: 1.1, reach: 0.3 }
+    const geo = { a: drapeGeo(w, h, { ...opt, tie: 1 }), b: drapeGeo(w, h, { ...opt, tie: -1 }) }
     const a = [], b = []
     for (const s of [-1, 1]) {
       const x = s * (XC - CW / 2 - 0.45)
@@ -317,6 +344,8 @@ export function Shed() {
     return { geo, a, b }
   }, [])
   const backDrape = useMemo(() => drapeGeo(SHED.width - 2 * CW - 0.6, E - 0.4, { folds: 46, depth: 0.28, segX: 460, segY: 6 }), [])
+  // pleated drapes inside the closed entrance wall, either side of the doorway
+  const frontDrape = useMemo(() => drapeGeo(HW - CW - ENTRANCE.opening / 2 - 0.6, E - 0.4, { folds: 14, depth: 0.28, segX: 140, segY: 6 }), [])
   const wash = useMemo(() => {
     const geo = new THREE.PlaneGeometry(2.6, 11)
     return { geo, items: FRAME_Z.flatMap((z) => [-1, 1].map((s) => ({ p: [s * (XC - 0.95), 5.7, z], ry: s < 0 ? Math.PI / 2 : -Math.PI / 2 }))) }
@@ -341,6 +370,14 @@ export function Shed() {
         <mesh name="pelmet" geometry={g.pelmet} material={M.lining} />
       </group>
       <mesh name="gable-back" geometry={g.gableBack} material={M.pvc} castShadow receiveShadow />
+      {g.frontWall && (
+        <group name="entrance-wall">
+          <mesh name="front-wall" geometry={g.frontWall} material={M.pvc} castShadow receiveShadow />
+          {[-1, 1].map((sx) => (
+            <mesh key={sx} name="front-wall-drape" geometry={frontDrape} material={M.drape} position={[sx * (HW - CW + ENTRANCE.opening / 2 + 0.6) / 2, 0, FRAME_Z[BAYS] - CT / 2 - 0.5]} rotation-y={Math.PI} receiveShadow />
+          ))}
+        </group>
+      )}
       {g.walls && <mesh name="side-walls" geometry={g.walls} material={M.pvc} castShadow receiveShadow />}
       <mesh name="back-wall-drape" geometry={backDrape} material={M.drape} position={[0, 0, FRAME_Z[0] + CT / 2 + 0.5]} receiveShadow />
       <group name="drapes">

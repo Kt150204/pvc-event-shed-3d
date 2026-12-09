@@ -240,7 +240,7 @@ export function trussGeo(length, size = 1, rodR = 0.06) {
 /* ---------------- Curtain drape ----------------
    A pleated curtain hanging from y = height down to 0, spanning x ∈ [-w/2, w/2].
    tie: -1 / 1 pulls the curtain toward that side at tieY (tied-back drape), 0 = straight. */
-export function drapeGeo(w, height, { folds = 7, depth = 0.22, tie = 0, tieY = 0.4, pinch = 0.8, segX = 48, segY = 28 } = {}) {
+export function drapeGeo(w, height, { folds = 7, depth = 0.22, tie = 0, tieY = 0.4, pinch = 0.8, low = 0.35, reach = 0.25, segX = 48, segY = 28 } = {}) {
   const g = new THREE.PlaneGeometry(w, height, segX, segY)
   const p = g.attributes.position
   for (let i = 0; i < p.count; i++) {
@@ -253,9 +253,9 @@ export function drapeGeo(w, height, { folds = 7, depth = 0.22, tie = 0, tieY = 0
     if (tie) {
       const sideX = (tie * w) / 2
       const d = Math.abs(v - tieY)
-      const f = Math.exp(-(d * d) / 0.02) * pinch + (v < tieY ? 0.55 * pinch * (1 - v / tieY) * 0.35 : 0)
+      const f = Math.exp(-(d * d) / 0.02) * pinch + (v < tieY ? 0.55 * pinch * (1 - v / tieY) * low : 0)
       const k = Math.min(0.92, f + (v < tieY ? (tieY - v) * 0.4 : 0))
-      const fall = v < tieY + 0.25 ? 1 : Math.max(0, 1 - (v - tieY - 0.25) / Math.max(0.05, 0.75 - tieY)) ** 1.5
+      const fall = v < tieY + reach ? 1 : Math.max(0, 1 - (v - tieY - reach) / Math.max(0.05, 1 - tieY - reach)) ** 1.5
       x = THREE.MathUtils.lerp(x, sideX - tie * 0.25, k * fall)
       z *= 1 - 0.5 * k
     }

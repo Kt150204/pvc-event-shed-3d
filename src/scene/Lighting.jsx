@@ -47,7 +47,7 @@ export function Lighting() {
 }
 
 /* Entrance: tall flower urns either side of the opening. */
-const ENTRANCE_URNS = [-1, 1].map((s) => ({ p: [s * (ENTRANCE.opening / 2), 0, SHED_HALF_L + 2.5], s: 1.25 }))
+const ENTRANCE_URNS = [-1, 1].map((s) => ({ p: [s * (ENTRANCE.opening / 2 + 1.9), 0, SHED_HALF_L + 2.2], s: 1.25 })) // flank the doorway
 export function decorFlora(F) {
   for (const u of ENTRANCE_URNS) F.dome([u.p[0], 3.48 * 1.25, u.p[2]], [2.0, 1.9, 2.0], 220, { pal: 'stage', size: [0.38, 0.56], leaves: 0.5 })
 }

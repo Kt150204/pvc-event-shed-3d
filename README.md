@@ -1,8 +1,25 @@
 # PVC Event Shed: Interactive 3D
 
-A browser-based, to-scale 3D model of an **80 × 160 ft white PVC event shed** with its full event set-up: red carpet, a **60 ft stage** with a central LED screen and lighting truss, two 8 × 6 ft side LED walls, two delay screens, a six-speaker audio system, a clear 10 ft central walkway, **two computed seating layouts (A: 1,528 chairs, B: 1,564 chairs, the maximum)**, ceiling lighting and stage flowers. Clients open a link on their phone, tablet or computer and can orbit, lift the roof, walk the red carpet at eye level and tap any element for details. Nothing needs to be installed.
+A browser-based, to-scale 3D model of an **80 × 160 ft white PVC event shed** with its full event set-up: red carpet, a **40 ft × 4 ft stage** with a central LED screen and a 16 ft lighting truss, two 8 × 6 ft side LED walls and two delay screens (each on its own 4 ft stage), a flown and ground-stacked PA, a clear 10 ft central walkway, **two computed seating layouts (A: 1,530 chairs, B: 1,570 chairs, the maximum)**, ceiling lighting and stage flowers. Clients open a link on their phone, tablet or computer and can orbit, lift the roof, walk the red carpet at eye level and tap any element for details. Nothing needs to be installed.
 
 ![Interior, central walkway](screenshots/10-interior-walkway.jpg)
+
+## Revision 3 (2026-12-09): 40 ft stage, PA, screen stages, heights, curtains and entrance
+
+Revision 2 is preserved as the first commit in the git history (`4cc83a4`).
+
+- **Shed height 18 ft** (eave). The ridge is now ≈ 31 ft at the same 18° pitch.
+- **Main stage 40 ft wide and 4 ft high**, confirmed (back from revision 2's 60 ft). The central LED is ≈ 32 × 8 ft (top at 14 ft).
+- **Lighting truss 16 ft** high. Its towers stand at ±24 ft, just outside the stage, so the flown PA can hang beside the stage edge.
+- **PA ("DJ boxes"):**
+  - **Flown:** a line array of 6 cabinets each side, hung on two chain hoists from the front truss beam (from the ground-support truss, never the shed), just outside the stage edge, curved in a J and turned slightly inward. Bottom edge ≈ 7.4 ft.
+  - **Ground-stacked:** two subwoofers with a two-way top on the floor at each front corner of the stage.
+  - The side-fill and delay pairs stay on tripods. The old tripod main pair is replaced by the flown and stacked PA.
+- **Side LED walls moved off the main stage** to each side of it, outside the truss, each on its own 4 ft stage (same build as the delay screens, no truss), turned 20° inward. Bottom edge 4.4 ft.
+- **Delay screens on their own 4 ft stages, no truss.** Each 8 × 6 ft screen stands in a framed LED cabinet on a 10 × 4.5 ft carpeted mini stage, 4 ft high, with steel rear braces. The bottom edge is 4.4 ft.
+- **Side curtains:** tied back higher and gathered tight against each column, so the openings between the columns start higher up.
+- **Entrance:** the front gable is closed in PVC down to the ground, except for a doorway the width of the paved pathway (30 ft). The flower urns stand either side of the doorway.
+- **Seating:** recomputed around the new delay stages. Layout A has **1,530** chairs and Layout B has **1,570** (the maximum). The PA and the side-screen stages stand in the stage zone and take no seats.
 
 ## Revision 2 (2026-12-08): seating and stage layout
 
@@ -10,8 +27,8 @@ The previous version (40 ft stage, 900 chairs) is preserved in `..\PVC_Event_She
 
 - **Stage** widened from 40 ft to **60 ft** (24 ft deep, 4 ft high), centred on the walkway. Central LED widened to ≈ 40 × 10 ft. The four truss towers now stand on the floor beside the stage (±32 ft), 19 ft high, below the ceiling lining. All 12 moving heads and 10 washes are spread along the wider spans. Flower banks run along the full stage front, and the urns stand on the deck corners.
 - **Seating** is computed from the usable floor, not copied to a target. Two symmetrical blocks either side of a continuous **10 ft walkway**, with side aisles along the columns and two cross aisles. Chairs are left out only where equipment stands.
-  - **Layout A:** 1,528 chairs (1.55 ft seats × 2.6 ft rows).
-  - **Layout B:** 1,564 chairs (1.5 × 2.5 ft), the maximum.
+  - **Layout A:** 1,528 chairs (1.55 ft seats × 2.6 ft rows); 1,530 in revision 3.
+  - **Layout B:** 1,564 chairs (1.5 × 2.5 ft), the maximum; 1,570 in revision 3.
   - **2,000 chairs do not fit:** they would need ≈ 142 ft of seating depth, and only 114 ft is available. See [verification/CAPACITY.md](verification/CAPACITY.md).
 - **LED screens on ground-support truss stands.** Nothing hangs from the shed frame, which is not rated for rigging loads without an engineer's sign-off. Each stand is two box-truss towers on ballasted base plates, with rear stabilisers.
   - **Side LED walls:** on the stage wings, turned inward, bottom edge 9.5 ft.
@@ -41,48 +58,52 @@ The project is built with the same workflow as the Cradle Ceremony project (`Dow
 | Area | Notes |
 |---|---|
 | PVC shed | 80 × 160 ft clear-span shed with no internal columns. 11 aluminium portal frames (≈ 250 × 120 mm profile) stand at ≈ 16 ft bays, tied by eave beams, a ridge purlin and 3 purlins per slope, with steel cable cross-bracing in the end bays. Every column stands on a steel base plate. |
-| Roof | Gable (pitched) roof in white PVC fabric with a slight sag between frames. Aluminium keder caps run along every rafter and the ridge, with a PVC valance at the eaves. The stage-end gable is closed in PVC. The entrance gable is open below the eave and closed in PVC above it. |
-| Interior finish | Pleated white ceiling lining, swagged between the frames, with a scalloped pelmet along each eave. White drapes are tied back between the columns (open sides, as in the reference). Each column has a fabric wrap and an amber uplighter, and a pleated white drape covers the back wall. |
+| Roof | Gable (pitched) roof in white PVC fabric with a slight sag between frames. Aluminium keder caps run along every rafter and the ridge, with a PVC valance at the eaves. The stage-end gable is closed in PVC. The entrance gable is closed in PVC to the ground, with a 30 ft doorway matching the paved pathway. |
+| Interior finish | Pleated white ceiling lining, swagged between the frames, with a scalloped pelmet along each eave. White drapes are tied back high and close to each column (open sides, as in the reference). Each column has a fabric wrap and an amber uplighter, and a pleated white drape covers the back wall. |
 | Red carpet | Wall-to-wall red carpet in 12 ft rolls, within the footprint. The size is adjustable. |
-| Main stage | 60 ft wide, red-carpeted deck with a black velvet skirt and gold edge trim. Central carpeted steps lead up from the aisle. Banks of red, yellow and white flowers line the stage front, with flower urns at the corners and flower stands beside the screen. |
-| Central LED screen | ≈ 40 × 10 ft, two-thirds of the stage width, in front of black masking, with pleated white drapes on either side. |
-| Lighting truss | Four-tower ground-support box truss with the towers on the floor beside the stage, carrying 12 moving heads and 10 LED wash fixtures. |
-| Side LED walls | Two 8 × 6 ft LED walls on ground-support truss stands on the front wings of the stage, turned inward toward the audience, showing the live stage feed. |
-| Delay screens | Two 8 × 6 ft repeater screens on floor truss stands, halfway down the hall at the outer edge of each block. They face the rear rows, are turned inward, and show the live stage feed. |
-| Audio | Six professional two-way speakers on tripods: a main left/right pair flanking the stage front, and a side-fill pair and a delay pair at the outer edge of the blocks. The front-of-house mixing desk is in the entrance foyer. |
-| Seating | White-covered banquet chairs in two symmetrical blocks either side of the 10 ft walkway, with side aisles and two cross aisles. Layout A has 1,528 chairs; Layout B has 1,564, the maximum. |
+| Main stage | 40 ft wide, 4 ft high, red-carpeted deck with a black velvet skirt and gold edge trim. Central carpeted steps lead up from the aisle. Banks of red, yellow and white flowers line the stage front, with flower urns at the corners and flower stands beside the screen. |
+| Central LED screen | ≈ 32 × 8 ft, four-fifths of the stage width, in front of black masking, with pleated white drapes on either side. |
+| Lighting truss | Four-tower ground-support box truss, 16 ft high, with the towers on the floor beside the stage, carrying 12 moving heads and 10 LED wash fixtures. The front beam carries the two flown line arrays. |
+| Side LED walls | Two 8 × 6 ft LED walls, one each side of the main stage outside the truss, each on its own 4 ft carpeted mini stage (no truss), turned inward toward the audience, showing the live stage feed. |
+| Delay screens | Two 8 × 6 ft repeater screens, each on its own 4 ft high carpeted mini stage (no truss), halfway down the hall at the outer edge of each block. They face the rear rows, are turned inward, and show the live stage feed. |
+| Audio (PA) | Main PA left and right: a flown 6-cabinet line array hanging from the truss just outside each stage edge, and a ground stack (2 subwoofers + a two-way top) on the floor at each front corner of the stage. A side-fill pair and a delay pair on tripods at the outer edge of the blocks. The front-of-house mixing desk is in the entrance foyer. |
+| Seating | White-covered banquet chairs in two symmetrical blocks either side of the 10 ft walkway, with side aisles and two cross aisles. Layout A has 1,530 chairs; Layout B has 1,570, the maximum. |
 | Lighting | Bell pendants along the ridge, globe pendants along each slope, column uplighters, and interior fill lights that stay on in daylight. |
-| Entrance | Open gable end with tall flower urns. A paved approach runs from the compound gate. |
+| Entrance | Front gable closed in PVC, with a 30 ft doorway the width of the paved approach from the compound gate. Tall flower urns stand either side of it. |
 
 ## Dimensions: what's confirmed and what's estimated
 
 Units are feet. These come from the client brief:
 
-- **PVC shed:** 80 ft wide × 160 ft long, height ≈ 20 ft
-- **Main stage:** 60 ft wide (revision 2)
+- **PVC shed:** 80 ft wide × 160 ft long, height 18 ft (revision 3)
+- **Main stage:** 40 ft wide, 4 ft high (revision 3)
+- **Lighting truss:** 16 ft high (revision 3)
+- **Delay screens:** on 4 ft mini stages, no truss (revision 3)
+- **Entrance:** closed except for a doorway the width of the pathway (revision 3)
 - **Central walkway:** 10 ft, continuous from the entrance to the stage
-- **Seating:** ≈ 1,500 (Layout A); ≈ 2,000 only if feasible (it is not; Layout B is the 1,564-chair maximum)
+- **Seating:** ≈ 1,500 (Layout A); ≈ 2,000 only if feasible (it is not; Layout B is the 1,570-chair maximum)
 - **Side LED walls:** 2, each 8 × 6 ft
-- **Audio:** 6 professional speakers
+- **Audio:** hanging (flown) DJ boxes and ground-stacked DJ boxes at the stage front (revision 3)
+- **Side LED walls:** beside the stage, on 4 ft stages (revision 3)
 - **Roof:** pitched (gable), white PVC fabric
 
 **Dimension conflict.** The reference sheet itself is labelled 160 × 160 ft and 160 × 200 ft. The confirmed **80 × 160 ft** from the brief is used here.
 
-**Height.** The sheet draws the "≈ 20 ft" height beside the side columns, so it is modelled as the **eave height**. The ridge rises above it at the roof pitch, to ≈ 33 ft. If 20 ft is meant as the ridge height, change `SHED.eaveHeight` (or `SHED.pitchDeg`) in the layout file and everything else follows.
+**Height.** The 18 ft shed height is modelled as the **eave height** (top of the side columns), as the sheet draws it. The ridge rises above it at the roof pitch, to ≈ 31 ft. If 18 ft is meant as the ridge height, change `SHED.eaveHeight` (or `SHED.pitchDeg`) in the layout file and everything else follows.
 
 Everything else is an estimate from the reference and standard event sizes. The app labels each one "Estimated" in the info cards, in the Dimensions & assumptions panel and in Labels mode:
 
 | Item | Estimate |
 |---|---|
-| Roof pitch / ridge height | 18° / ≈ 33.0 ft |
+| Roof pitch / ridge height | 18° / ≈ 31.0 ft |
 | Frame bays | 10 bays at ≈ 16 ft (11 frames) |
 | Red carpet | 80 × 160 ft (full floor), adjustable |
-| Stage depth / height | ≈ 24 ft / ≈ 4 ft (5 risers) |
-| Central LED screen | ≈ 40 × 10 ft, bottom 3 ft above the deck |
-| Lighting truss | ≈ 65 × 23 ft, 19 ft high, towers beside the stage |
-| Side LED walls | on truss stands on the stage wings, bottom edge ≈ 9.5 ft above the floor, turned 20° inward |
-| Delay screens | 8 × 6 ft, on floor truss stands mid-hall, bottom edge ≈ 7.5 ft, turned 17° inward |
-| Speaker positions | main pair flanking the stage front; side fills and delays at the outer block edges, behind the cross aisles |
+| Stage depth | ≈ 24 ft (5 risers up to the 4 ft deck) |
+| Central LED screen | ≈ 32 × 8 ft, bottom 2 ft above the deck (top 14 ft) |
+| Lighting truss | ≈ 49 × 23 ft plan, towers at ±24 ft beside the stage |
+| Side LED walls | on 10 × 4.5 ft mini stages beside the main stage (x ±28.5 ft), bottom edge 4.4 ft, turned 20° inward |
+| Delay screens | 8 × 6 ft, on 10 × 4.5 ft mini stages mid-hall, bottom edge 4.4 ft, turned 17° inward |
+| PA | line arrays: 6 × (2.4 × 0.95 × 1.6 ft) cabinets, J-splay 1–6° per box, hung at ±21.5 ft; ground stacks: 2 subs (2.3 × 1.75 × 2.4 ft) + top, 6.1 ft high, at ±22 ft just in front of the stage; side fills and delays on tripods at the outer block edges, behind the cross aisles |
 | Chair footprint | 1.46 × 1.5 ft (compact banquet chair with cover) |
 | Seating rules | 8 ft front clearance, side aisles ≥ 3.5 ft, 2 cross aisles × 4 ft, 10 ft entrance foyer, ≥ 12" clear between rows |
 
@@ -149,13 +170,13 @@ These scripts drive a locally installed Chrome or Edge. To rebuild the Blender f
 
 ## Verification
 
-`npm run verify` measures the live scene, loading Layout A and then Layout B (63 checks). It checks:
+`npm run verify` measures the live scene, loading Layout A and then Layout B (72 checks). It checks:
 
-- **Dimensions:** the 80 × 160 ft footprint, the 20 ft eave, the gable roof, the stage at exactly 60 ft and centred, the 2 × 8 × 6 ft LED walls, the 6 speakers, and the carpet within the footprint.
+- **Dimensions:** the 80 × 160 ft footprint, the 18 ft eave, the gable roof, the stage at exactly 40 ft, 4 ft high and centred, the 16 ft truss, the entrance wall closed up to the 30 ft pathway, the 2 × 8 × 6 ft LED walls, the PA (2 flown arrays × 6 cabinets, 2 ground stacks, 4 tripod speakers), and the carpet within the footprint.
 - **Screens:**
   - every screen faces the audience and is turned inward;
-  - every stand rests on the floor or the deck, so nothing hangs from the shed;
-  - every screen sits above head height.
+  - every side and delay screen sits on its own 4 ft stage with no truss, so no screen hangs from anything;
+  - each screen sits on its stage deck, below the lining.
 - **Each layout:**
   - rendered chair count matches the computed layout;
   - lateral spacing is 1.5–2 ft;
@@ -164,12 +185,12 @@ These scripts drive a locally installed Chrome or Edge. To rebuild the Blender f
   - the left and right blocks are mirror images;
   - the walkway has no chairs in it and nothing physical in a 10 ft × 7 ft prism, with a self-test that the detector catches a test box;
   - side and cross aisles;
-  - chairs are clear of the columns, stage, truss, speakers, screen stands, FOH desk and flowers.
-- **Rig and integrity:** truss below the lining; no NaN, infinite or invalid normals; every mesh has a material; all parts present.
+  - chairs are clear of the columns, stage, truss, speakers and ground stacks, screen stages, FOH desk and flowers.
+- **Rig and integrity:** truss below the lining; the line arrays hang from the truss chord on the front beam, outside the stage edge, above head height and clear of the moving heads; the ground stacks stand on the floor in front of the stage corners; the side-screen stages are clear of the stage, the truss bases and the stacks; no NaN, infinite or invalid normals; every mesh has a material; all parts present.
 
 The exported files are checked independently:
 
-- **Blender script:** 80.0 × 160.0 ft structure, 60.0 ft stage, and chair counts for both layouts (one welded seat per chair).
+- **Blender script:** 80.0 × 160.0 ft structure, 40.0 ft stage, and chair counts for both layouts (one welded seat per chair).
 - **`check-exports.py`:** reads the GLB buffers and the USDZ geometry directly, for both layouts.
 
 Results are in [verification/](verification/).
@@ -202,9 +223,9 @@ The build uses relative paths, so it also works from a sub-folder.
 
 ```
 src/config/layout.js     dimensions, positions, seating engine & layouts, section info, camera presets (single source of truth)
-src/scene/Shed.jsx       portal frames, purlins, bracing, roof fabric, gables, lining, drapes
+src/scene/Shed.jsx       portal frames, purlins, bracing, roof fabric, gables, entrance wall, lining, drapes
 src/scene/Stage.jsx      stage, steps, central LED, masking, truss, moving heads, washes, stage flowers
-src/scene/AV.jsx         side LED walls & delay screens on truss stands, six speakers, FOH desk
+src/scene/AV.jsx         side LED walls & delay screens on 4 ft stages, flown line arrays, ground stacks, tripod speakers, FOH desk
 src/scene/Seating.jsx    red carpet, event chairs (layout A / B from the seating engine in layout.js)
 src/scene/Lighting.jsx   pendants, uplighters, interior lights, entrance urns
 src/scene/*.jsx          environment, camera rig, labels, experience

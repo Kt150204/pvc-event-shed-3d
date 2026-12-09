@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { STEPS, useStore } from '../store'
-import { BAY, BAYS, CARPET, LAYOUTS, LED_DELAY, LED_MAIN, LED_SIDE, SEATING, SHED, STAGE, SECTION_BY_ID, WALKWAY, ridgeHeight, seatingLayout } from '../config/layout'
+import { BAY, BAYS, CARPET, DELAY_STAGE, ENTRANCE, LAYOUTS, LED_DELAY, LINE_ARRAY, STACK, TRUSS, LED_MAIN, LED_SIDE, SEATING, SHED, STAGE, SECTION_BY_ID, WALKWAY, ridgeHeight, seatingLayout } from '../config/layout'
 import { sceneRef, walkInput } from '../scene/refs'
 import { isIOS } from '../three/util'
 import {
@@ -484,17 +484,21 @@ const Badge = ({ ok }) => <span className={'badge ' + (ok ? 'ok' : 'est')}>{ok ?
 function About({ onClose }) {
   const rows = [
     ['PVC shed footprint', `${SHED.width} × ${SHED.length} ft`, true],
-    ['Shed height', `≈ ${SHED.eaveHeight} ft (eave)`, true],
+    ['Shed height', `${SHED.eaveHeight} ft (eave)`, true],
+    ['Stage height', `${STAGE.height} ft`, true],
     ['Main stage width', `${STAGE.width} ft`, true],
-    ['Side LED walls', `2 × (${LED_SIDE.width} × ${LED_SIDE.height} ft), on truss stands on the stage wings, angled inward`, true],
+    ['Side LED walls', `2 × (${LED_SIDE.width} × ${LED_SIDE.height} ft), each on its own ${DELAY_STAGE.height} ft stage beside the main stage, angled inward`, true],
     ['Central walkway', `${WALKWAY.width} ft, entrance → stage, kept clear`, true],
-    ['Speakers', '6 professional speakers', true],
+    ['PA (DJ boxes)', `flown line arrays (2 × ${LINE_ARRAY.boxes}) on the truss, ground stacks (2 × ${STACK.subs} subs + top) at the stage front`, true],
+    ['Fill & delay speakers', '2 side fill · 2 delay, on tripods', false],
     ['Roof', `Gable, white PVC; ≈ ${SHED.pitchDeg}° pitch, ridge ≈ ${ridgeHeight().toFixed(1)} ft`, false],
     ['Frames', `${BAYS + 1} portal frames at ${BAY.toFixed(1)} ft`, false],
     ['Red carpet', `${CARPET.width} × ${CARPET.length} ft (adjustable, within the footprint)`, false],
-    ['Stage depth / height', `≈ ${STAGE.depth} ft / ≈ ${STAGE.height} ft`, false],
+    ['Stage depth', `≈ ${STAGE.depth} ft`, false],
     ['Central LED screen', `≈ ${LED_MAIN.width} × ${LED_MAIN.height} ft`, false],
-    ['Delay screens', `2 × (≈ ${LED_DELAY.width} × ${LED_DELAY.height} ft), on floor truss stands mid-hall, angled inward`, false],
+    ['Delay screens', `2 × (≈ ${LED_DELAY.width} × ${LED_DELAY.height} ft), each on its own ${DELAY_STAGE.height} ft stage mid-hall, angled inward`, false],
+    ['Lighting truss', `${TRUSS.height} ft high, towers beside the stage`, true],
+    ['Entrance', `closed front wall with a ${ENTRANCE.opening} ft doorway (= pathway width)`, false],
     ...Object.values(LAYOUTS).map((L) => {
       const x = seatingLayout(L.id)
       return [`Seating, ${L.name}`, `${x.count.toLocaleString('en')} chairs (${x.left} + ${x.right}), ${x.rows.length} rows, ${L.seatPitch} ft seats × ${L.rowPitch} ft rows`, false]
@@ -515,8 +519,8 @@ function About({ onClose }) {
         </div>
         <div className="info-body">
           <p>
-            Built to scale in feet from the confirmed brief (80 × 160 ft shed, ≈ 20 ft high, 60 ft stage, two 8 × 6 ft side LED walls, six
-            speakers, a 10 ft central walkway) and the client reference sheet. Items marked <b>Estimated</b> are proportional estimates from the reference and standard
+            Built to scale in feet from the confirmed brief (80 × 160 ft shed, {SHED.eaveHeight} ft high, {STAGE.width} ft stage {STAGE.height} ft high, a {TRUSS.height} ft truss, two 8 × 6 ft side LED walls on 4 ft stages, flown and
+            ground-stacked PA, a 10 ft central walkway) and the client reference sheet. Items marked <b>Estimated</b> are proportional estimates from the reference and standard
             event sizes; each is a single editable value. Turn on <b>Labels</b> (ruler icon) to see measurements in the scene.
           </p>
           <table>
@@ -527,8 +531,8 @@ function About({ onClose }) {
             </tbody>
           </table>
           <p className="muted">
-            The reference sheet is labelled 160 × 160 ft and 160 × 200 ft; the confirmed 80 × 160 ft is used here. The ≈ 20 ft height is drawn
-            beside the side columns on the sheet, so it is modelled as the eave height, with the ridge above it at the roof pitch. The seating is
+            The reference sheet is labelled 160 × 160 ft and 160 × 200 ft; the confirmed 80 × 160 ft is used here. The {SHED.eaveHeight} ft height is
+            modelled as the eave (side) height, as the sheet draws it beside the side columns, with the ridge above it at the roof pitch. The seating is
             computed from the usable floor, not copied to a target: Layout A holds ≈ 1,500 chairs; the maximum that fits with 1.5 ft seats,
             2.5 ft rows and the aisles is Layout B ({seatingLayout('B').count.toLocaleString('en')}), so 2,000 chairs cannot be accommodated. Speaker and
             screen positions and the carpet size are still to be confirmed.

@@ -1,6 +1,7 @@
 /**
- * Verifies the live 3D model against the brief (revision 2: 60 ft stage, computed seating
- * layouts A and B, clear 10 ft walkway, side LED walls + delay screens on ground-support stands) and checks
+ * Verifies the live 3D model against the brief (revision 3: 40 ft × 4 ft stage, 18 ft shed, 16 ft truss, computed
+ * seating layouts A and B, clear 10 ft walkway, side LED walls + delay screens each on a 4 ft stage, flown and
+ * ground-stacked PA) and checks
  * model integrity. Every measurement is taken from the rendered scene, not from the config.
  * Writes verification/report.json and verification/REPORT.md.
  * Usage:  npm run dev   (in another terminal)   then   npm run verify [url]
@@ -50,27 +51,48 @@ const result = await page.evaluate(async () => {
   const posA = pf.geometry.attributes.position
   let colTop = 0
   for (let i = 0; i < posA.count; i++) if (Math.abs(Math.abs(posA.getX(i)) - (L.SHED.width / 2 - L.SHED.colW / 2)) < L.SHED.colW / 2 + 1e-3 && posA.getY(i) <= L.SHED.eaveHeight + 1e-3) colTop = Math.max(colTop, posA.getY(i))
-  check('Dimensions', 'Eave height (top of side columns)', `≈ ${L.SHED.eaveHeight} ft`, `${colTop.toFixed(2)} ft`, near(colTop, 20, 0.05))
+  check('Dimensions', 'Shed height: eave (top of side columns)', `${L.SHED.eaveHeight} ft`, `${colTop.toFixed(2)} ft`, near(colTop, 18, 0.05) && L.SHED.eaveHeight === 18)
   const ridge = Math.max(box(named('roof-fabric-left')).max.y, box(named('roof-fabric-right')).max.y)
   check('Dimensions', 'Ridge height (top of fabric)', `≈ ${L.ridgeHeight().toFixed(2)} ft + fabric`, `${ridge.toFixed(2)} ft`, ridge > L.SHED.eaveHeight && ridge < L.ridgeHeight() + 1.2, 'estimated (roof pitch)')
   const deckB = box(named('stage-deck'))
   const deck = bsize(deckB)
-  check('Dimensions', 'Main stage width', '60 ft exactly', `${fx(deck.x, 3)} ft`, near(deck.x, 60, 0.001) && L.STAGE.width === 60)
+  check('Dimensions', 'Main stage width', '40 ft exactly', `${fx(deck.x, 3)} ft`, near(deck.x, 40, 0.001) && L.STAGE.width === 40)
   check('Dimensions', 'Main stage centred on the walkway', 'centre x = 0', `x = ${fx((deckB.min.x + deckB.max.x) / 2, 3)}`, near((deckB.min.x + deckB.max.x) / 2, 0, 0.001))
-  check('Dimensions', 'Stage depth / height', `≈ ${L.STAGE.depth} / ${L.STAGE.height} ft`, `${fx(deck.z)} / ${fx(deck.y)} ft`, near(deck.z, L.STAGE.depth, 0.01) && near(deck.y, L.STAGE.height, 0.01), 'estimated')
+  check('Dimensions', 'Main stage height', '4 ft', `${fx(deck.y, 3)} ft (deck top ${fx(deckB.max.y, 3)} ft)`, near(deck.y, 4, 0.001) && near(deckB.max.y, 4, 0.001))
+  check('Dimensions', 'Stage depth', `≈ ${L.STAGE.depth} ft`, `${fx(deck.z)} ft`, near(deck.z, L.STAGE.depth, 0.01), 'estimated')
+  {
+    // truss height: top of the truss towers / top chords (steel corner blocks excluded)
+    let top = 0
+    named('stage-truss').traverse((o) => { if (o.isMesh && o.material?.name === 'truss') { o.geometry.computeBoundingBox(); top = Math.max(top, o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld).max.y) } })
+    check('Dimensions', 'Lighting truss height', '16 ft', `${fx(top, 2)} ft`, near(top, 16, 0.1) && L.TRUSS.height === 16, 'top of the box truss (rod radius included)')
+  }
+  {
+    // entrance: closed front wall either side of a doorway exactly as wide as the paved pathway
+    const wall = named('front-wall'), path = named('approach')
+    const wb = box(wall), pw = path ? path.geometry.parameters.width : NaN
+    const p = wall.geometry.attributes.position
+    let gap = Infinity
+    for (let i = 0; i < p.count; i++) gap = Math.min(gap, Math.abs(p.getX(i)))
+    check('Dimensions', 'Entrance closed up to the pathway', `wall to ±40 ft, doorway = pathway (${pw} ft)`, `wall ${fx(wb.min.x)} … ${fx(wb.max.x)} ft, doorway ${fx(gap * 2)} ft, ${fx(wb.max.y)} ft high`, near(gap * 2, pw, 0.01) && wb.min.x <= -39.9 && wb.max.x >= 39.9 && near(wb.min.y, 0, 0.01))
+  }
   for (const w of L.LED_SIDES) {
     const p = named(`${w.id}-screen`).geometry.parameters
     check('Dimensions', `Side LED wall ${w.id === 'ledLeft' ? 'left' : 'right'}`, '8 × 6 ft', `${p.width} × ${p.height} ft`, p.width === 8 && p.height === 6)
   }
   check('Dimensions', 'Number of side LED walls', '2', `${L.LED_SIDES.filter((w) => named(`${w.id}-screen`)).length}`, L.LED_SIDES.every((w) => named(`${w.id}-screen`)))
-  const spkCounts = []
-  named('audio-speakers').traverse((o) => o.isInstancedMesh && spkCounts.push(o.count))
-  check('Dimensions', 'Professional speakers', '6', `${Math.max(...spkCounts)}`, spkCounts.every((c) => c === 6))
+  const tripodMeshes = named('audio-speakers').children.filter((o) => o.isInstancedMesh)
+  const tripods = Math.max(...tripodMeshes.map((o) => o.count))
+  const arrays = L.LINE_ARRAYS.filter((a) => named(a.id)), stacks = L.STACKS.filter((a) => named(a.id))
+  // cabinets per flown array: count the grille panels (one per cabinet) in the merged grille geometry
+  const arrayBoxes = arrays.map((a) => { let n = 0; named(a.id).traverse((o) => { if (o.isMesh && o.material?.name === 'grille') n = o.geometry.attributes.position.count / (o.geometry.index ? 4 : 6) }); return n })
+  check('Dimensions', 'PA: flown line arrays ("hanging DJ boxes")', `2 × ${L.LINE_ARRAY.boxes} cabinets`, arrayBoxes.map((n) => `${n}`).join(' + ') + ' cabinets', arrays.length === 2 && arrayBoxes.every((n) => n === L.LINE_ARRAY.boxes))
+  check('Dimensions', 'PA: ground stacks at the stage front', `2 × (${L.STACK.subs} subs + top)`, `${stacks.length} stacks`, stacks.length === 2)
+  check('Dimensions', 'Side-fill and delay speakers on tripods', '4', `${tripods}`, tripodMeshes.every((o) => o.count === 4) && L.SPEAKERS.length === 4)
   const carpet = box(named('red-carpet'))
   const cin = carpet.min.x >= -40 - 1e-6 && carpet.max.x <= 40 + 1e-6 && carpet.min.z >= -80 - 1e-6 && carpet.max.z <= 80 + 1e-6
   check('Dimensions', 'Red carpet fits within the footprint', '≤ 80 × 160 ft', `${fx(bsize(carpet).x)} × ${fx(bsize(carpet).z)} ft`, cin, 'size adjustable (CARPET in layout.js)')
 
-  /* ---------- 2. Screens: side walls + delay screens on ground-support stands, turned inward ---------- */
+  /* ---------- 2. Screens: side walls + delay screens, each on its own 4 ft stage, turned inward ---------- */
   const screenInfo = []
   for (const s of L.SCREENS) {
     const m = named(`${s.id}-screen`)
@@ -84,9 +106,14 @@ const result = await page.evaluate(async () => {
     screenInfo.push({ id: s.id, kind: s.kind, centre: c.toArray().map(r2), normal: n.toArray().map(r2), standBase: r2(b.min.y), screenBottom: r2(sb.min.y), top: r2(b.max.y) })
     const label = s.kind === 'side' ? `Side LED ${s.id === 'ledLeft' ? 'left' : 'right'}` : `Delay screen ${s.id === 'delayLeft' ? 'left' : 'right'}`
     check('Screens', `${label}: faces the audience, turned inward`, 'normal toward +Z and the centre', `(${fx(n.x)}, ${fx(n.z)}) · ${fx((Math.atan2(Math.abs(n.x), n.z) * 180) / Math.PI, 0)}° inward`, inward && facesAudience)
-    const baseOk = near(b.min.y, s.base, 0.05) // (bottom truss rung radius 0.03 ft) the stand stands on the floor (delay) or the stage deck (side)
-    check('Screens', `${label}: ground-supported (nothing hung from the shed)`, `stand on the ${s.base ? 'stage deck' : 'floor'} (y = ${s.base} ft)`, `base y = ${fx(b.min.y)} ft, top ${fx(b.max.y)} ft (lining ${fx(liningY(c.x, c.z))} ft)`, baseOk && b.max.y < liningY(c.x, c.z) - 1)
-    check('Screens', `${label}: screen above head height`, '≥ 7 ft above the floor', `${fx(sb.min.y)}–${fx(sb.max.y)} ft`, sb.min.y >= 7)
+    const baseOk = near(b.min.y, s.base, 0.05) // on the floor
+    {
+      const d = box(named(`${s.id}-stage-deck`))
+      let truss = 0
+      g.traverse((o) => o.isMesh && o.material?.name === 'truss' && truss++)
+      check('Screens', `${label}: on its own 4 ft stage, no truss`, 'deck top 4 ft on the floor, 0 truss parts', `deck ${fx(d.min.y)}–${fx(d.max.y)} ft (${fx(d.max.x - d.min.x)} × ${fx(d.max.z - d.min.z)} ft box), ${truss} truss parts`, baseOk && near(d.min.y, 0, 0.01) && near(d.max.y, 4, 0.01) && truss === 0)
+      check('Screens', `${label}: screen sits on the stage`, `bottom ≥ ${L.DELAY_STAGE.height} ft`, `${fx(sb.min.y)}–${fx(sb.max.y)} ft`, sb.min.y >= L.DELAY_STAGE.height && sb.max.y < liningY(c.x, c.z) - 1)
+    }
   }
   const delays = L.LED_DELAYS.map((w) => named(`${w.id}-screen`)).filter(Boolean)
   check('Screens', 'Delay screens present (client request)', '2 × ≈ 8 × 6 ft', delays.map((d) => `${d.geometry.parameters.width} × ${d.geometry.parameters.height}`).join(', '), delays.length === 2, 'estimated size, mid-hall')
@@ -112,8 +139,8 @@ const result = await page.evaluate(async () => {
   // obstacles measured in the scene
   const speakerLegR = (() => {
     let r = 0
-    named('audio-speakers').traverse((m) => {
-      if (!m.isInstancedMesh || m.material.name !== 'steel') return
+    tripodMeshes.forEach((m) => {
+      if (m.material.name !== 'steel') return
       const p = m.geometry.attributes.position
       for (let i = 0; i < p.count; i++) r = Math.max(r, Math.hypot(p.getX(i), p.getZ(i)))
     })
@@ -122,8 +149,7 @@ const result = await page.evaluate(async () => {
   const speakerPos = L.SPEAKERS.map((s) => ({ id: s.id, x: s.x, z: s.z }))
   {
     // confirm the config positions are where the instances are
-    let o
-    named('audio-speakers').traverse((m) => m.isInstancedMesh && !o && (o = m))
+    const o = tripodMeshes[0]
     speakerPos.forEach((s, i) => { o.getMatrixAt(i, m4); m4.premultiply(o.matrixWorld); v.setFromMatrixPosition(m4); s.x = v.x; s.z = v.z })
   }
   const solid = (name) => box(named(name))
@@ -131,8 +157,9 @@ const result = await page.evaluate(async () => {
     { id: 'stage (deck, steps, screen, drapes, urns)', b: solid('main-stage') },
     { id: 'stage truss', b: solid('stage-truss') },
     { id: 'FOH desk', b: solid('foh-mixing-desk') },
+    ...[...L.STACKS, ...L.LINE_ARRAYS].map((a) => ({ id: a.role, b: solid(a.id) })),
   ]
-  // screen stands: exact test in each stand's own frame (its geometry's local box), not a world-aligned box
+  // screen stages: exact test in each stage's own frame (its geometry's local box), not a world-aligned box
   const stands = L.SCREENS.map((s) => {
     const g = named(s.id)
     const inv = g.matrixWorld.clone().invert()
@@ -247,7 +274,7 @@ const result = await page.evaluate(async () => {
     // side aisles
     const outer = Math.max(...chairs.map((c) => Math.max(Math.abs(c.b.min.x), Math.abs(c.b.max.x))))
     const spkOuter = Math.max(...speakerPos.filter((s) => Math.abs(s.z) < 79).map((s) => Math.abs(s.x) + speakerLegR))
-    check(G, 'Side aisles clear (to the column zone)', `≥ ${L.SEATING.sideAisle} ft`, `${fx(L.COLUMN_ZONE - outer)} ft at the chairs, ${fx(L.COLUMN_ZONE - spkOuter)} ft at the speakers, ${fx(L.COLUMN_ZONE - standOuterX)} ft at the delay stands`, Math.min(L.COLUMN_ZONE - outer, L.COLUMN_ZONE - spkOuter, L.COLUMN_ZONE - standOuterX) >= L.SEATING.sideAisle - 1e-3)
+    check(G, 'Side aisles clear (to the column zone)', `≥ ${L.SEATING.sideAisle} ft`, `${fx(L.COLUMN_ZONE - outer)} ft at the chairs, ${fx(L.COLUMN_ZONE - spkOuter)} ft at the speakers, ${fx(L.COLUMN_ZONE - standOuterX)} ft at the screen stages`, Math.min(L.COLUMN_ZONE - outer, L.COLUMN_ZONE - spkOuter, L.COLUMN_ZONE - standOuterX) >= L.SEATING.sideAisle - 1e-3)
     // cross aisles measured
     const gaps = []
     for (let i = 1; i < zs.length; i++) { const d = zs[i] - zs[i - 1] - cbs.z; if (d > 2) gaps.push(d) }
@@ -264,7 +291,7 @@ const result = await page.evaluate(async () => {
     for (const st of stands) for (const c of chairs) if (standHit(c, st)) hits[st.id] = (hits[st.id] || 0) + 1
     for (const fb of flowerBoxes) for (const c of chairs) if (Math.abs(c.z - fb.min.z) < 4 && c.b.intersectsBox(fb)) hits['flowers / décor'] = (hits['flowers / décor'] || 0) + 1
     const hitList = Object.entries(hits).map(([k, n]) => `${k}: ${n}`)
-    check(G, 'Chairs clear of stage, truss, speakers, LED screens, FOH & flowers', '0 clashes', `${hitList.length ? hitList.join(', ') : '0'}`, hitList.length === 0, `speaker tripod radius ${fx(speakerLegR)} ft measured; screen stands tested in their own (rotated) frame`)
+    check(G, 'Chairs clear of stage, truss, speakers, LED screens, FOH & flowers', '0 clashes', `${hitList.length ? hitList.join(', ') : '0'}`, hitList.length === 0, `speaker tripod radius ${fx(speakerLegR)} ft measured; screen stages tested in their own (rotated) frame`)
     const front = Math.min(...chairs.map((c) => c.b.min.z))
     check(G, 'Front row clear of the stage and steps', `≥ ${L.SEATING.frontClear} ft from the stage front`, `${fx(front - L.STAGE.zFront)} ft (${fx(front - L.STAGE.zSteps)} ft from the steps)`, front - L.STAGE.zFront >= L.SEATING.frontClear - 0.01)
     const back = Math.max(...chairs.map((c) => c.b.max.z))
@@ -279,7 +306,34 @@ const result = await page.evaluate(async () => {
   let lin = Infinity
   for (let z = L.TRUSS.zBack; z <= L.TRUSS.zFront; z += 0.5) lin = Math.min(lin, liningY(L.TRUSS.x + L.TRUSS.size / 2, z))
   check('Rig & AV', 'Stage truss below the ceiling lining', `< ${fx(lin)} ft (lining over the truss)`, `${fx(truss.max.y)} ft`, truss.max.y < lin - 0.5)
-  check('Rig & AV', 'Truss towers beside the 60 ft stage', `towers outside ±${L.STAGE.width / 2} ft`, `±${L.TRUSS.x} ft (inner face ±${fx(L.TRUSS.x - L.TRUSS.size / 2)})`, L.TRUSS.x - L.TRUSS.size / 2 > L.STAGE.width / 2)
+  {
+    const heads = []
+    // fixture bodies only: the 'beam' child is the visible light cone, not hardware
+    named('stage-truss').traverse((o) => {
+      if (!(o.isGroup && o.children.some((c) => c.name === 'beam'))) return
+      const b = new THREE.Box3()
+      for (const c of o.children) if (c.name !== 'beam') b.union(box(c))
+      heads.push(b)
+    })
+    // flown line arrays: hung from the truss chord (not the shed), outside the stage edge, above head height
+    const chord = L.TRUSS.height - L.TRUSS.size
+    const arr = L.LINE_ARRAYS.map((a) => ({ a, b: box(named(a.id)) }))
+    const headHits = arr.filter(({ b }) => heads.some((h) => h.intersectsBox(b))).length
+    check('Rig & AV', 'Flown line arrays hang from the truss beam', `hoists at the chord (${chord} ft), on the front beam z ${L.TRUSS.zFront}`, arr.map(({ a, b }) => `${a.id} top ${fx(b.max.y)} ft, z ${fx((b.min.z + b.max.z) / 2)}`).join('; '), arr.every(({ b }) => near(b.max.y, chord, 0.06) && b.min.z < L.TRUSS.zFront && b.max.z > L.TRUSS.zFront))
+    check('Rig & AV', 'Line arrays outside the stage edge, above head height, clear of the moving heads', `|x| > ${L.STAGE.width / 2} ft, bottom ≥ 7 ft, 0 clashes`, arr.map(({ a, b }) => `${a.id} |x| ${fx(Math.min(Math.abs(b.min.x), Math.abs(b.max.x)))}–${fx(Math.max(Math.abs(b.min.x), Math.abs(b.max.x)))} ft, bottom ${fx(b.min.y)} ft`).join('; ') + `, ${headHits} clashes`, headHits === 0 && arr.every(({ b }) => Math.min(Math.abs(b.min.x), Math.abs(b.max.x)) > L.STAGE.width / 2 && Math.max(Math.abs(b.min.x), Math.abs(b.max.x)) < L.TRUSS.x - L.TRUSS.size / 2 && b.min.y >= 7))
+    // ground stacks: on the floor in front of the stage corners, clear of the deck, steps and walkway
+    const st = L.STACKS.map((a) => ({ a, b: box(named(a.id)) }))
+    check('Rig & AV', 'Ground stacks on the floor at the stage-front corners', `base 0 ft, in front of the deck (z > ${L.STAGE.zFront}), outside the steps`, st.map(({ a, b }) => `${a.id} x ${fx(b.min.x)}…${fx(b.max.x)}, z ${fx(b.min.z)}…${fx(b.max.z)}, ${fx(b.max.y)} ft high`).join('; '), st.every(({ b }) => near(b.min.y, 0, 0.02) && b.min.z > L.STAGE.zFront && Math.min(Math.abs(b.min.x), Math.abs(b.max.x)) > L.STAGE.stepsWidth / 2 + 2))
+    // side screen stages: clear of the main stage, the truss tower base plates and the ground stacks (2D separating-axis test)
+    const quad = (g) => { const lb = new THREE.Box3(); g.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); lb.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrix)) } }); return [[lb.min.x, lb.min.z], [lb.max.x, lb.min.z], [lb.max.x, lb.max.z], [lb.min.x, lb.max.z]].map(([x, z]) => { const p = new THREE.Vector3(x, 0, z).applyMatrix4(g.matrixWorld); return [p.x, p.z] }) }
+    const rect = (x0, x1, z0, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]
+    const sat = (A, B) => { for (const Q of [A, B]) for (let i = 0; i < 4; i++) { const [a, b] = Q[i], [c, d] = Q[(i + 1) % 4], ax = -(d - b), az = c - a; const pa = A.map(([x, z]) => x * ax + z * az), pb = B.map(([x, z]) => x * ax + z * az); if (Math.max(...pa) <= Math.min(...pb) || Math.max(...pb) <= Math.min(...pa)) return false } return true }
+    const others = [{ id: 'main stage', q: rect(deckB.min.x, deckB.max.x, deckB.min.z, deckB.max.z) }, ...[-1, 1].flatMap((sx) => [L.TRUSS.zBack, L.TRUSS.zFront].map((z) => ({ id: 'truss base', q: rect(sx * L.TRUSS.x - 1.6, sx * L.TRUSS.x + 1.6, z - 1.6, z + 1.6) }))), ...L.STACKS.map((a) => ({ id: a.id, q: quad(named(a.id)) }))]
+    const sideHits = []
+    for (const s of L.SCREENS.filter((s) => s.kind === 'side')) for (const o of others) if (sat(quad(named(s.id)), o.q)) sideHits.push(`${s.id} × ${o.id}`)
+    check('Rig & AV', 'Side screen stages beside the main stage, clear of the truss and PA', '0 overlaps', sideHits.length ? sideHits.join(', ') : '0', sideHits.length === 0)
+  }
+  check('Rig & AV', `Truss towers beside the ${L.STAGE.width} ft stage`, `towers outside ±${L.STAGE.width / 2} ft`, `±${L.TRUSS.x} ft (inner face ±${fx(L.TRUSS.x - L.TRUSS.size / 2)})`, L.TRUSS.x - L.TRUSS.size / 2 > L.STAGE.width / 2)
   const ledMainTop = L.STAGE.height + L.LED_MAIN.lift + L.LED_MAIN.height
   check('Rig & AV', 'Central LED below the truss', `< ${L.TRUSS.height - L.TRUSS.size} ft`, `${ledMainTop} ft`, ledMainTop < L.TRUSS.height - L.TRUSS.size)
   const outside = speakerPos.filter((s) => Math.abs(s.x) + speakerLegR > L.COLUMN_ZONE || Math.abs(s.z) > 80)
@@ -307,7 +361,7 @@ const result = await page.evaluate(async () => {
   check('Integrity', 'No NaN / infinite vertex positions', '0 meshes', `${nanGeo.length}`, nanGeo.length === 0, nanGeo.join(', '))
   check('Integrity', 'Valid vertex normals', '0 meshes', `${badNormals.length}`, badNormals.length === 0, badNormals.join(', '))
   check('Integrity', 'Every mesh has a material', '0 missing', `${noMat.length}`, noMat.length === 0)
-  const required = ['portal-frames', 'purlins', 'bracing', 'gable-posts', 'roof-fabric-left', 'roof-fabric-right', 'ceiling-lining', 'red-carpet', 'stage-deck', 'stage-steps', 'led-main-screen', 'stage-truss', 'side-led-walls', 'delay-screens', 'audio-speakers', 'event-seating', 'lighting', 'florals', 'foh-mixing-desk']
+  const required = ['portal-frames', 'purlins', 'bracing', 'gable-posts', 'roof-fabric-left', 'roof-fabric-right', 'ceiling-lining', 'red-carpet', 'stage-deck', 'stage-steps', 'led-main-screen', 'stage-truss', 'side-led-walls', 'delay-screens', 'front-wall', 'audio-speakers', 'line-arrays', 'ground-stacks', 'event-seating', 'lighting', 'florals', 'foh-mixing-desk']
   const missing = required.filter((n) => !named(n))
   check('Integrity', 'All required model parts present', `${required.length} parts`, `${required.length - missing.length} present`, missing.length === 0, missing.join(', '))
   return {
@@ -323,7 +377,7 @@ const pass = result.checks.filter((c) => c.ok).length
 const total = result.checks.length
 result.summary = { passed: pass, total, at: new Date().toISOString() }
 fs.writeFileSync(new URL('report.json', outDir), JSON.stringify(result, null, 2))
-let md = `# Model verification report (revision 2)\n\nGenerated by \`npm run verify\` from the live scene (${result.summary.at}). Every value is measured from the rendered model; both seating layouts are loaded and checked in turn.\n\n**${pass} / ${total} checks passed.**\n`
+let md = `# Model verification report (revision 3)\n\nGenerated by \`npm run verify\` from the live scene (${result.summary.at}). Every value is measured from the rendered model; both seating layouts are loaded and checked in turn.\n\n**${pass} / ${total} checks passed.**\n`
 md += `\n| Layout | Chairs | Left / right | Rows | Seats per side | Seat pitch | Row pitch | Walkway | Side aisle | Cross aisles |\n|---|---|---|---|---|---|---|---|---|---|\n`
 for (const [id, l] of Object.entries(result.layouts)) md += `| ${id} | **${l.count.toLocaleString('en')}** | ${l.left} / ${l.right} | ${l.rows} | ${l.perSide} | ${l.seatPitch} ft | ${l.rowPitch} ft | ${l.walkway} ft | ${l.sideAisle} ft | ${l.crossAisles.join(' / ')} ft |\n`
 md += `\n2,000 chairs do not fit with the required spacing and circulation; see [CAPACITY.md](CAPACITY.md).\n`

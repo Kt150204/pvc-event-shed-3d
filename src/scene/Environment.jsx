@@ -7,7 +7,7 @@ import { M, setEmissiveLevel, setGlowLevel } from '../three/materials'
 import { grassTexture } from '../three/textures'
 import { treeGeo } from '../three/assets'
 import { rng } from '../three/util'
-import { SHED, SHED_HALF_L, SHED_HALF_W } from '../config/layout'
+import { ENTRANCE, SHED, SHED_HALF_L, SHED_HALF_W } from '../config/layout'
 import { Asset } from './common'
 
 /* ================= Sky, sun, fog, reflections ================= */
@@ -191,7 +191,7 @@ export function Ground() {
       />
       {/* paved approach from the gate to the entrance */}
       <mesh name="approach" material={M.paving} rotation-x={-Math.PI / 2} position={[0, 0.02, (SHED_HALF_L + SITE.z1) / 2 + 1]} receiveShadow>
-        <planeGeometry args={[30, SITE.z1 - SHED_HALF_L - 2]} />
+        <planeGeometry args={[ENTRANCE.opening, SITE.z1 - SHED_HALF_L - 2]} />
       </mesh>
       <group name="compound-wall" userData={{ noExport: true }}>
         {wall.map((w, i) => (

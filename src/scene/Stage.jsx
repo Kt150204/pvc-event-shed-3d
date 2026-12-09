@@ -4,13 +4,14 @@ import { useFrame } from '@react-three/fiber'
 import { G, M, glow, registerGlow } from '../three/materials'
 import { drapeGeo, trussGeo, urnGeo, washGeo } from '../three/assets'
 import { box, merge, rbox, xf } from '../three/util'
-import { LED_MAIN, STAGE, TRUSS } from '../config/layout'
+import { LED_MAIN, LINE_ARRAY, STAGE, TRUSS } from '../config/layout'
 import { Asset, Inst, WarmLight } from './common'
 
 /* ==================================================================
-   Main stage (60 ft wide, centred on the walkway), central LED screen,
+   Main stage (40 ft wide, centred on the walkway), central LED screen,
    masking, side drapes, 4-tower ground-support truss (towers on the floor
-   beside the stage) with moving heads and LED washes.
+   beside the stage) with moving heads and LED washes. The flown line arrays
+   hang from the front truss beam (see AV.jsx).
    World frame (stage sits at the -Z end of the shed).
 ================================================================== */
 const W = STAGE.width
@@ -25,7 +26,7 @@ const URN_X = W / 2 - 1.6
 const URN_Z = ZF - 1.6
 
 /** Box with UVs in feet on every face (carpet / velvet tile correctly). */
-function boxFt(w, h, d) {
+export function boxFt(w, h, d) {
   const g = new THREE.BoxGeometry(w, h, d)
   const uv = g.attributes.uv
   const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]]
@@ -180,12 +181,13 @@ export function Stage() {
   const urns = useMemo(() => [-1, 1].map((sx) => ({ p: [sx * URN_X, H, URN_Z] })), [])
   const stands = useMemo(() => [-1, 1].map((sx) => ({ p: [sx * (LED_MAIN.width / 2 + 1.4), H, ZB + 5.2], s: 0.8 })), [])
   // fixtures on the truss: 6 moving heads + 5 washes on each of the front and middle spans
+  const FX = LINE_ARRAY.x - LINE_ARRAY.w / 2 - 1.6 // fixtures stay clear of the line-array hang points
   const { heads, washes } = useMemo(() => {
     const heads = [], washes = []
     const y = TH - TS
     for (const z of [TRUSS.zFront, t.zMid]) {
       for (let i = 0; i < 11; i++) {
-        const x = -TRUSS.x + 2 + (i * (TRUSS.x * 2 - 4)) / 10
+        const x = -FX + (i * FX * 2) / 10 // inboard of the flown line arrays
         if (i % 2 === 0) heads.push([x, y, z])
         else washes.push({ p: [x, y, z + (z === TRUSS.zFront ? 0 : 0)], ry: z === TRUSS.zFront ? 0 : Math.PI })
       }

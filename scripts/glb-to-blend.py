@@ -3,7 +3,7 @@ Builds the editable Blender file model/pvc-event-shed.blend from the exported GL
   - The full venue with seating Layout A (public/models/pvc-event-shed.glb)
   - Layout B's seating (public/models/pvc-event-shed-layoutB.glb) in a separate, hidden collection
     "Seating Layout B": switch the two seating collections to change layouts.
-Checks (written to verification/blender_check.json): structure 80 x 160 ft, stage 60 ft, chair count per
+Checks (written to verification/blender_check.json): structure 80 x 160 ft, stage 40 ft, chair count per
 layout (one welded seat island per chair), chair-free walkway, no NaN vertices.
 
 Usage (from the project folder):
@@ -133,7 +133,7 @@ lc.hide_viewport = True
 col_b.hide_render = True
 
 report['ok'] = (report['objects_with_nan'] == 0 and abs(report['structure_ft']['width_x'] - 80) < 0.05 and abs(report['structure_ft']['length_y'] - 160) < 0.05
-                and abs(report['stage_ft']['width_x'] - 60) < 0.01 and report['layout_A']['match'] and report['layout_B']['match']
+                and abs(report['stage_ft']['width_x'] - 40) < 0.01 and report['layout_A']['match'] and report['layout_B']['match']
                 and report['layout_A']['walkway_ok'] and report['layout_B']['walkway_ok'] and len(report['screens']) == 4)
 os.makedirs(os.path.dirname(out_blend), exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=out_blend, compress=True)

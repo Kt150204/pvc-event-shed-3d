@@ -13,7 +13,7 @@ try:
     font, big = ImageFont.truetype('arial.ttf', 15), ImageFont.truetype('arial.ttf', 24)
 except OSError:
     font = big = ImageFont.load_default()
-dr.text((pad, 12), 'PVC Event Shed: renders (revision 2: 60 ft stage, seating layouts A / B, delay screens)', fill=(243, 210, 122), font=big)
+dr.text((pad, 12), 'PVC Event Shed: renders (revision 3: 40 ft stage, flown + stacked PA, screens on 4 ft stages, layouts A / B)', fill=(243, 210, 122), font=big)
 for i, f in enumerate(files):
     im = Image.open(f).convert('RGB')
     im.thumbnail((tw, th))

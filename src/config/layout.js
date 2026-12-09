@@ -6,13 +6,15 @@
    audio speaker and two LED wall").
 
    CONFIRMED by the client brief (ok: true):
-     · PVC shed 80 ft wide × 160 ft long, height ≈ 20 ft
-     · main stage 60 ft wide (revision 2; was 40 ft)
+     · PVC shed 80 ft wide × 160 ft long, height 18 ft (revision 3; was ≈ 20 ft)
+     · main stage 40 ft wide × 4 ft high (revision 3; revision 2 had 60 ft)
+     · lighting truss 16 ft high (revision 3)
      · 2 side LED walls, 8 × 6 ft each
      · a 10 ft central walkway, entrance → stage, kept completely clear
      · seating target: Layout A ≈ 1,500 chairs, Layout B ≈ 2,000 "if feasible"
        (it is not: see seatingLayout() and verification/CAPACITY.md)
-     · 6 professional speakers
+     · PA: hanging (flown) DJ boxes and ground-stacked DJ boxes at the stage front (revision 3)
+     · side LED walls and delay screens each on a 4 ft stage, no truss (revision 3)
      · gable (pitched) roof in white PVC fabric
    NOTE: the reference sheet itself is labelled 160 × 160 ft and
    160 × 200 ft. The brief's confirmed 80 × 160 ft is used here.
@@ -23,10 +25,10 @@
    LED/speaker positions, delay screens, chair footprint, row pitch,
    aisle widths, lighting.
 
-   "Height ≈ 20 ft": the reference sheet draws this dimension beside
-   the side columns, so it is modelled as the EAVE (side) height; the
-   ridge rises above it at the roof pitch. If 20 ft is meant as the
-   ridge height, set SHED.eaveHeight so that ridgeHeight() ≈ 20.
+   "Height 18 ft": modelled as the EAVE (side) height, as the reference
+   sheet draws the height beside the side columns; the ridge rises above
+   it at the roof pitch. If 18 ft is meant as the ridge height, set
+   SHED.eaveHeight so that ridgeHeight() ≈ 18.
 
    Coordinate system:  X = shed width (-40 … +40)
                        Z = shed length (-80 = stage end, +80 = entrance)
@@ -37,7 +39,7 @@
 export const SHED = {
   width: 80, // ✔ confirmed
   length: 160, // ✔ confirmed
-  eaveHeight: 20, // ✔ confirmed (≈ 20 ft, read as eave height, see note above)
+  eaveHeight: 18, // ✔ confirmed 18 ft (revision 3), read as the eave height, see note above
   pitchDeg: 18, // estimated, typical clear-span marquee roof pitch
   bay: 16, // estimated, frame spacing (≈ 5 m standard bay)
   colW: 0.82, // estimated, main profile depth in the frame plane (≈ 250 mm)
@@ -45,7 +47,7 @@ export const SHED = {
   purlinsPerSlope: 3, // estimated, plus eave beam & ridge purlin
   gablePosts: 5, // estimated, intermediate posts on each gable end
   sideWalls: 'open', // 'open' (reference look: open sides, tied-back drapes) | 'closed' (PVC side walls)
-  frontGable: 'open', // entrance end: 'open' below the eave | 'closed'
+  frontGable: 'door', // entrance end: 'door' (closed, with an opening as wide as the pathway) | 'open' below the eave | 'closed'
   liningDrop: 1.4, // estimated, interior pleated ceiling lining below the roof fabric
 }
 export const SHED_HALF_W = SHED.width / 2
@@ -67,41 +69,37 @@ export const CARPET = { width: 80, length: 160, x: 0, z: 0, ok: false }
 CARPET.width = Math.min(CARPET.width, SHED.width)
 CARPET.length = Math.min(CARPET.length, SHED.length)
 
-/** Main stage: 60 ft wide (confirmed, revision 2); depth / height estimated. Back edge `back` ft in from the stage-end wall. */
-export const STAGE = { width: 60, depth: 24, height: 4, back: 4, stepsWidth: 12, risers: 5 }
+/** Main stage: 40 ft wide, 4 ft high (both confirmed, revision 3); depth estimated. Back edge `back` ft in from the stage-end wall. */
+export const STAGE = { width: 40, depth: 24, height: 4, back: 4, stepsWidth: 12, risers: 5 } // height 4 ft confirmed
 STAGE.zBack = -SHED_HALF_L + STAGE.back
 STAGE.zFront = STAGE.zBack + STAGE.depth
 STAGE.tread = 1.1
 STAGE.zSteps = STAGE.zFront + (STAGE.risers - 1) * STAGE.tread // foot of the steps (4 treads below the deck)
 
-/** Central LED screen on the stage (size not given in the brief, estimated: ≈ 2/3 of the 60 ft stage). */
-export const LED_MAIN = { width: 40, height: 10, lift: 3, setback: 3 } // lift = bottom edge above the stage deck
+/** Central LED screen on the stage (size not given in the brief, estimated: ≈ 4/5 of the 40 ft stage). */
+export const LED_MAIN = { width: 32, height: 8, lift: 2, setback: 3 } // lift = bottom edge above the stage deck; top (14 ft) stays below the 16 ft truss
 
-/* LED screens stand on GROUND-SUPPORT goal-post stands (nothing hangs from the PVC shed: its aluminium
-   frame is not rated for rigging point loads without an engineer's sign-off). Each stand = two 12" box-truss
-   towers on ballasted steel base plates, a lower truss beam the LED cabinet sits on, a top tie beam and rear
-   stabiliser legs. Local frame: screen faces +Z; footprint below is measured from the stand centre. */
-export const STAND = { tower: 1.0, plate: 2.6, gap: 0.15, brace: 2.4, pad: 0.3, setback: 0.3 }
-/** Plan footprint of a stand in its own frame (x across the screen, z toward the audience). */
-export const standFootprint = (width) => {
-  const tx = width / 2 + STAND.gap + STAND.tower / 2 // tower centre
-  return { tx, x0: -(tx + STAND.plate / 2), x1: tx + STAND.plate / 2, z0: -STAND.setback - STAND.brace - STAND.pad, z1: -STAND.setback + STAND.plate / 2 }
-}
-
-/* Side LED walls: 2 × (8 × 6 ft) confirmed. On ground-support stands on the front wings of the 60 ft stage deck,
-   either side of the central LED, turned inward toward the audience. Bottom edge 9.5 ft above the floor (5.5 ft
-   above the deck) so the stage-front flowers and urns never cover it. */
-export const LED_SIDE = { width: 8, height: 6, bottom: 9.5, x: 23.3, z: STAGE.zFront - 6.5, rotY: 0.35, base: STAGE.height }
+/* Nothing hangs from the PVC shed: its aluminium frame is not rated for rigging point loads without an engineer's
+   sign-off. LED screens are ground-stacked on small stages; the flown PA hangs from the ground-support truss. */
+/** Small 4 ft screen stage (revision 3): every LED screen except the central one stands on one, no truss. */
+export const DELAY_STAGE = { width: 10, depth: 4.5, height: 4, front: 1.3 } // footprint z from front − depth to front (local)
+/** Plan footprint of a delay stage in its own frame (x across the screen, z toward the audience). */
+export const delayStageFootprint = () => ({ x0: -DELAY_STAGE.width / 2, x1: DELAY_STAGE.width / 2, z0: DELAY_STAGE.front - DELAY_STAGE.depth, z1: DELAY_STAGE.front })
+/* Side LED walls: 2 × (8 × 6 ft) confirmed. Revision 3: off the main stage, one each side of it, outside the truss
+   towers, each ground-stacked on its own 4 ft mini stage (same build as the delay screens, no truss), turned
+   inward toward the audience. Position and angle estimated. */
+export const LED_SIDE = { width: 8, height: 6, bottom: DELAY_STAGE.height + 0.4, x: 28.5, z: STAGE.zFront - 4, rotY: 0.35, base: 0 }
 export const LED_SIDES = [
   { id: 'ledLeft', x: -LED_SIDE.x, z: LED_SIDE.z, rotY: LED_SIDE.rotY },
   { id: 'ledRight', x: LED_SIDE.x, z: LED_SIDE.z, rotY: -LED_SIDE.rotY },
 ]
 /* Delay (repeater) screens: NOT in the brief, added at the client's request so the rear half of the audience can
-   watch the stage. Same 8 × 6 ft LED module on the same ground-support stand, standing on the floor in a cut-out at
-   the outer edge of each seating block, between the two cross aisles, facing the rear of the hall and turned inward.
-   The stand keeps the full side aisle clear; the engine removes only the chairs it occupies.
-   Size, position and angle estimated, editable here. */
-export const LED_DELAY = { width: 8, height: 6, bottom: 7.5, x: 27.7, z: 13, rotY: 0.3, base: 0 }
+   watch the stage. Revision 3: no truss. Each 8 × 6 ft screen is ground-stacked on its own small 4 ft stage
+   (carpeted deck, velvet skirt, gold trim), held by a steel rear support frame. The stage stands in a cut-out at the
+   outer edge of each seating block, between the two cross aisles, facing the rear of the hall and turned inward.
+   It keeps the full side aisle clear; the engine removes only the chairs it occupies.
+   Size, position and angle estimated (stage height 4 ft requested), editable here. */
+export const LED_DELAY = { width: 8, height: 6, bottom: DELAY_STAGE.height + 0.4, x: 28.7, z: 13, rotY: 0.3, base: 0 }
 export const LED_DELAYS = [
   { id: 'delayLeft', x: -LED_DELAY.x, z: LED_DELAY.z, rotY: LED_DELAY.rotY },
   { id: 'delayRight', x: LED_DELAY.x, z: LED_DELAY.z, rotY: -LED_DELAY.rotY },
@@ -112,16 +110,23 @@ export const SCREENS = [
   ...LED_DELAYS.map((s) => ({ ...s, kind: 'delay', width: LED_DELAY.width, height: LED_DELAY.height, bottom: LED_DELAY.bottom, base: LED_DELAY.base })),
 ]
 
-/** Stage lighting truss: 4-tower ground support with the towers on the floor beside the 60 ft stage (estimated).
- *  Height kept below the pleated ceiling lining (≈ 20.9 ft at x = 32, mid-bay). */
-export const TRUSS = { height: 19, x: 32, zBack: STAGE.zBack + 1, zFront: STAGE.zFront - 1, size: 1.4 }
+/** Stage lighting truss: 4-tower ground support with the towers on the floor beside the 40 ft stage, wide enough
+ *  for the flown PA to hang outside the stage edge. Height 16 ft (confirmed, revision 3), below the ceiling lining. */
+export const TRUSS = { height: 16, x: 24, zBack: STAGE.zBack + 1, zFront: STAGE.zFront - 1, size: 1.4 }
 
-/** Six professional speakers (confirmed count) on tripod stands; positions estimated. rotY 0 = facing +Z (audience).
- *  Mains flank the stage front; the side-fill and delay pairs stand in cut-outs at the outer edge of each seating
- *  block, just behind a cross aisle, so they are reachable from the side aisle and the cross aisle. */
+/* PA ("DJ boxes"), revision 3 (client request): the main left/right PA is
+   - FLOWN: a line array of `LINE_ARRAY.boxes` cabinets hung on chain hoists from the front beam of the ground-support
+     truss (not from the shed), each side, just outside the stage edge, splayed in a J and turned inward; and
+   - GROUND-STACKED: two subwoofers with a two-way top on the floor at each front corner of the stage.
+   Side-fill and delay speakers stay on tripods in cut-outs at the outer edge of each seating block, just behind a
+   cross aisle. Sizes and positions estimated. rotY 0 = facing +Z (audience). */
+export const LINE_ARRAY = { boxes: 6, w: 2.4, h: 0.95, d: 1.6, x: TRUSS.x - TRUSS.size / 2 - 1.8, rotY: 0.15, splay: [1, 1, 2, 3, 4, 6] }
+export const LINE_ARRAYS = [-1, 1].map((sx) => ({ id: sx < 0 ? 'arrayL' : 'arrayR', role: `Flown line array ${sx < 0 ? 'left' : 'right'}`, x: sx * LINE_ARRAY.x, z: TRUSS.zFront, rotY: -sx * LINE_ARRAY.rotY }))
+export const STACK = { sub: { w: 2.3, h: 1.75, d: 2.4 }, top: { w: 1.6, h: 2.6, d: 1.5 }, subs: 2, x: STAGE.width / 2 + 2, z: STAGE.zFront + 2.3, rotY: 0.15 }
+export const STACKS = [-1, 1].map((sx) => ({ id: sx < 0 ? 'stackL' : 'stackR', role: `Ground stack ${sx < 0 ? 'left' : 'right'}`, x: sx * STACK.x, z: STACK.z, rotY: -sx * STACK.rotY }))
+/** Plan half-extent of a ground stack (subs are the widest and deepest boxes). */
+export const stackHalf = () => ({ x: STACK.sub.w / 2, z: STACK.sub.d / 2 })
 export const SPEAKERS = [
-  { id: 'mainL', role: 'Main left', x: -32.5, z: STAGE.zFront + 2.8, rotY: 0.25 },
-  { id: 'mainR', role: 'Main right', x: 32.5, z: STAGE.zFront + 2.8, rotY: -0.25 },
   { id: 'fillL', role: 'Side fill left', x: -32.6, z: -2.6, rotY: 0.12 },
   { id: 'fillR', role: 'Side fill right', x: 32.6, z: -2.6, rotY: -0.12 },
   { id: 'delayL', role: 'Delay left', x: -32.6, z: 37, rotY: 0.08 },
@@ -133,7 +138,7 @@ export const SPEAKER = { w: 1.6, h: 2.6, d: 1.5, top: 9.2, legR: 1.75 } // ≈ 1
 export const FOH = { x: -16, z: 74.5, width: 8, depth: 5 }
 
 /** Entrance (open gable end, +Z). */
-export const ENTRANCE = { z: SHED_HALF_L, opening: 26 }
+export const ENTRANCE = { z: SHED_HALF_L, opening: 30 } // doorway in the closed front wall = the paved pathway width
 
 /* ==================================================================
    SEATING ENGINE (revision 2)
@@ -173,10 +178,11 @@ export function floorObstacles() {
     { id: 'steps', kind: 'rect', x0: -STAGE.stepsWidth / 2 - c, x1: STAGE.stepsWidth / 2 + c, z0: STAGE.zFront, z1: STAGE.zSteps + c },
     ...[-1, 1].flatMap((sx) => [TRUSS.zBack, TRUSS.zFront].map((z) => ({ id: `truss${sx < 0 ? 'L' : 'R'}${z === TRUSS.zBack ? 'back' : 'front'}`, kind: 'rect', x0: sx * TRUSS.x - T - c, x1: sx * TRUSS.x + T + c, z0: z - T - c, z1: z + T + c }))),
     ...SPEAKERS.map((s) => ({ id: s.id, kind: 'circle', x: s.x, z: s.z, r: SPEAKER.legR + c })),
+    ...STACKS.map((s) => ({ id: s.id, kind: 'obb', x: s.x, z: s.z, rotY: s.rotY, x0: -stackHalf().x - c, x1: stackHalf().x + c, z0: -stackHalf().z - c, z1: stackHalf().z + c })),
     { id: 'foh', kind: 'rect', x0: FOH.x - FOH.width / 2 - c, x1: FOH.x + FOH.width / 2 + c, z0: FOH.z - FOH.depth / 2 - c, z1: FOH.z + FOH.depth / 2 + c },
     ...SCREENS.filter((s) => s.base === 0).map((s) => {
-      const f = standFootprint(s.width)
-      return { id: `${s.id} stand`, kind: 'obb', x: s.x, z: s.z, rotY: s.rotY, x0: f.x0 - c, x1: f.x1 + c, z0: f.z0 - c, z1: f.z1 + c }
+      const f = delayStageFootprint() // every LED screen now stands on its own 4 ft mini stage
+      return { id: `${s.id} stage`, kind: 'obb', x: s.x, z: s.z, rotY: s.rotY, x0: f.x0 - c, x1: f.x1 + c, z0: f.z0 - c, z1: f.z1 + c }
     }),
   ]
 }
@@ -264,6 +270,7 @@ export function computeSeating(P, S = SEATING, { walkway = WALKWAY.width, obstac
    radius (region to frame, ft), or pos [x,y,z] for a fixed camera position.
    y0 / height: vertical extent of the tap box.                                  */
 const ft = (v) => `${Math.round(v * 10) / 10} ft`
+const fmtFt = ft
 export const SECTIONS = [
   {
     id: 'shed',
@@ -273,7 +280,7 @@ export const SECTIONS = [
     desc: `An ${SHED.width} × ${SHED.length} ft clear-span event shed: ${BAYS + 1} aluminium portal frames at ${ft(BAY)} centres carry a pitched (gable) roof of white PVC fabric with no internal columns. Eave beams, a ridge purlin and ${SHED.purlinsPerSlope} purlins per slope tie the frames together, with steel cable cross-bracing in the end bays. Gable posts close the stage end with a PVC wall; the entrance end is open below the eave. Each column stands on a steel base plate and is wrapped in white fabric with a warm uplighter.`,
     dims: [
       { k: 'Footprint', v: `${SHED.width} × ${SHED.length} ft`, ok: true },
-      { k: 'Height', v: `≈ ${SHED.eaveHeight} ft (eave)`, ok: true },
+      { k: 'Height', v: `${SHED.eaveHeight} ft (eave)`, ok: true },
       { k: 'Ridge height', v: `≈ ${ft(ridgeHeight())} (${SHED.pitchDeg}° pitch)`, ok: false },
       { k: 'Frames', v: `${BAYS + 1} at ${ft(BAY)} bays`, ok: false },
       { k: 'Main profile', v: '≈ 250 × 120 mm aluminium', ok: false },
@@ -285,11 +292,11 @@ export const SECTIONS = [
     name: 'Main Stage',
     short: 'Stage',
     center: [0, (STAGE.zBack + STAGE.zSteps) / 2], size: [STAGE.width + 4, STAGE.zSteps - STAGE.zBack + 2], height: TRUSS.height + 1,
-    desc: `A ${STAGE.width} ft raised stage across the far end of the shed, centred on the walkway, decked in red carpet with a black velvet skirt and a gold edge trim. Central steps lead up from the walkway. The stage carries the central LED screen, with black masking behind it and pleated white drapes on either side. Banks of fresh flowers in red, yellow and white line the stage front, with flower urns on the front corners of the deck.`,
+    desc: `A ${STAGE.width} ft raised stage across the far end of the shed, centred on the walkway, decked in red carpet with a black velvet skirt and a gold edge trim. Central steps lead up from the walkway. Ground-stacked PA stands on the floor at each front corner, and a flown line array hangs from the truss just outside each stage edge. The stage carries the central LED screen, with black masking behind it and pleated white drapes on either side. Banks of fresh flowers in red, yellow and white line the stage front, with flower urns on the front corners of the deck.`,
     dims: [
       { k: 'Stage width', v: `${STAGE.width} ft`, ok: true },
       { k: 'Stage depth', v: `≈ ${STAGE.depth} ft`, ok: false },
-      { k: 'Stage height', v: `≈ ${STAGE.height} ft (${STAGE.risers} steps)`, ok: false },
+      { k: 'Stage height', v: `${STAGE.height} ft (${STAGE.risers} steps)`, ok: true },
       { k: 'Central steps', v: `≈ ${STAGE.stepsWidth} ft wide`, ok: false },
     ],
     view: { pos: [0, 13, 2], target: [0, 9, STAGE.zBack + 6], posPortrait: [0, 13, 30] },
@@ -299,11 +306,11 @@ export const SECTIONS = [
     name: 'Central LED Screen & Light Truss',
     short: 'LED & Truss',
     center: [0, STAGE.zBack + LED_MAIN.setback], size: [TRUSS.x * 2 + 2, 6], height: TRUSS.height + 1,
-    desc: `The central LED screen spans two-thirds of the ${STAGE.width} ft stage, framed by a four-tower aluminium box truss whose towers stand on the floor beside the stage. The top grid carries moving-head lights and LED wash fixtures facing the stage and the audience, as in the reference.`,
+    desc: `The central LED screen spans most of the ${STAGE.width} ft stage, framed by a four-tower aluminium box truss whose towers stand on the floor beside the stage. The top grid carries moving-head lights and LED wash fixtures facing the stage and the audience, as in the reference, and its front beam carries the two flown line arrays on chain hoists.`,
     dims: [
       { k: 'Central LED', v: `≈ ${LED_MAIN.width} × ${LED_MAIN.height} ft`, ok: false },
       { k: 'LED bottom', v: `≈ ${LED_MAIN.lift} ft above the deck`, ok: false },
-      { k: 'Truss', v: `≈ ${Math.round(TRUSS.x * 2 + TRUSS.size)} × ${Math.round(TRUSS.zFront - TRUSS.zBack + TRUSS.size)} ft, ${TRUSS.height} ft high`, ok: false },
+      { k: 'Truss', v: `≈ ${Math.round(TRUSS.x * 2 + TRUSS.size)} × ${Math.round(TRUSS.zFront - TRUSS.zBack + TRUSS.size)} ft, ${TRUSS.height} ft high`, ok: true },
       { k: 'Fixtures', v: '12 moving heads · 10 LED wash', ok: false },
     ],
     view: { pos: [0, 9, -18], target: [0, 12, STAGE.zBack], posPortrait: [0, 9, 8] },
@@ -313,39 +320,39 @@ export const SECTIONS = [
     name: `Side LED Wall (${i ? 'Right' : 'Left'})`,
     short: i ? 'LED Right' : 'LED Left',
     center: [w.x, w.z], size: [11, 6], y0: LED_SIDE.base, height: LED_SIDE.bottom + LED_SIDE.height + 1 - LED_SIDE.base,
-    desc: `One of the two ${LED_SIDE.width} × ${LED_SIDE.height} ft side LED walls ("for public vision" in the reference), on the ${i ? 'right' : 'left'} front wing of the stage and turned inward toward the audience. It carries the live camera feed of the stage. It stands on a ground-support truss stand (two box-truss towers on ballasted base plates, rear stabilisers) on the stage deck, with its bottom edge ${LED_SIDE.bottom} ft above the floor so the flowers at the stage front never hide it.`,
+    desc: `One of the two ${LED_SIDE.width} × ${LED_SIDE.height} ft side LED walls ("for public vision" in the reference), beside the ${i ? 'right' : 'left'} side of the stage, outside the truss, turned inward toward the audience. It carries the live camera feed of the stage. It is ground-stacked on its own small ${DELAY_STAGE.height} ft stage (${DELAY_STAGE.width} × ${DELAY_STAGE.depth} ft, carpeted, with a velvet skirt) and held by a steel rear support frame, with no truss.`,
     dims: [
       { k: 'LED wall', v: `${LED_SIDE.width} × ${LED_SIDE.height} ft`, ok: true },
       { k: 'Bottom edge', v: `≈ ${LED_SIDE.bottom} ft above floor`, ok: false },
-      { k: 'Support', v: 'ground-support truss stand on the stage wing', ok: false },
+      { k: 'Support', v: `${DELAY_STAGE.height} ft stage, ${DELAY_STAGE.width} × ${DELAY_STAGE.depth} ft`, ok: true },
       { k: 'Angle', v: `${Math.round((LED_SIDE.rotY * 180) / Math.PI)}° inward`, ok: false },
     ],
-    view: { pos: [w.x * 0.3, 8, w.z + 30], target: [w.x, LED_SIDE.bottom + 2, w.z] },
+    view: { pos: [w.x * 0.35, 8, w.z + 32], target: [w.x, LED_SIDE.bottom + 2, w.z] },
   })),
   ...LED_DELAYS.map((w, i) => ({
     id: w.id,
     name: `Delay Screen (${i ? 'Right' : 'Left'})`,
     short: i ? 'Delay R' : 'Delay L',
-    center: [w.x, w.z], size: [13, 6], height: LED_DELAY.bottom + LED_DELAY.height + 1,
-    desc: `A delay (repeater) screen halfway down the hall, so guests in the rear rows can follow the stage up close. It shows the same live camera feed as the side walls, faces the rear of the hall and is turned ${Math.round((LED_DELAY.rotY * 180) / Math.PI)}° inward toward the centre. It stands on the floor on a ground-support truss stand (two towers on ballasted steel base plates, rear stabiliser legs) in a cut-out at the outer edge of the seating block, so the side aisle stays fully clear. The screen's bottom edge is ${LED_DELAY.bottom} ft up, above the heads of the guests seated behind.`,
+    center: [w.x, w.z], size: [DELAY_STAGE.width + 1, DELAY_STAGE.depth + 1], height: LED_DELAY.bottom + LED_DELAY.height + 1,
+    desc: `A delay (repeater) screen halfway down the hall, so guests in the rear rows can follow the stage up close. It shows the same live camera feed as the side walls, faces the rear of the hall and is turned ${Math.round((LED_DELAY.rotY * 180) / Math.PI)}° inward toward the centre. It is ground-stacked on its own small ${DELAY_STAGE.height} ft stage (${DELAY_STAGE.width} × ${DELAY_STAGE.depth} ft, carpeted, with a velvet skirt) and held by a steel rear support frame, with no truss. The stage stands in a cut-out at the outer edge of the seating block, so the side aisle stays fully clear.`,
     dims: [
       { k: 'Delay screen', v: `≈ ${LED_DELAY.width} × ${LED_DELAY.height} ft`, ok: false },
       { k: 'Bottom edge', v: `≈ ${LED_DELAY.bottom} ft above floor`, ok: false },
-      { k: 'Support', v: 'ground-support truss stand on the floor', ok: false },
+      { k: 'Support', v: `${DELAY_STAGE.height} ft stage, ${DELAY_STAGE.width} × ${DELAY_STAGE.depth} ft`, ok: true },
       { k: 'Position', v: `${Math.round(w.z - STAGE.zFront)} ft from the stage, ${Math.round((LED_DELAY.rotY * 180) / Math.PI)}° inward`, ok: false },
     ],
     view: { pos: [w.x * 0.3, 7, w.z + 30], target: [w.x, LED_DELAY.bottom + 2, w.z] },
   })),
   {
     id: 'audio',
-    name: 'Audio System: 6 Speakers',
+    name: 'Audio System (PA)',
     short: 'Audio',
     center: [0, 0], size: [SHED.width - 2, 108], height: 11,
-    desc: 'Six professional two-way speakers on tripod stands: a main left/right pair flanking the stage front, a side-fill pair and a delay pair at the outer edge of the seating blocks, each in a small cut-out just behind a cross aisle so the crew can reach it from the side aisle. The mixing desk (front of house) sits in the entrance foyer, clear of the walkway.',
+    desc: `The main PA ("DJ boxes") is flown and ground-stacked. Each side has a line array of ${LINE_ARRAY.boxes} cabinets hung on chain hoists from the front beam of the stage truss (never from the shed), just outside the stage edge and turned inward. Below it, ${STACK.subs} subwoofers and a two-way top are stacked on the floor at each front corner of the stage. A side-fill pair and a delay pair on tripods stand at the outer edge of the seating blocks, each in a small cut-out just behind a cross aisle so the crew can reach it from the side aisle. The mixing desk (front of house) sits in the entrance foyer, clear of the walkway.`,
     dims: [
-      { k: 'Speakers', v: '6', ok: true },
-      { k: 'Layout', v: '2 main · 2 side fill · 2 delay', ok: false },
-      { k: 'Cabinet', v: `≈ ${SPEAKER.w} × ${SPEAKER.h} ft, top at ${SPEAKER.top} ft`, ok: false },
+      { k: 'Flown line arrays', v: `2 × ${LINE_ARRAY.boxes} cabinets, from the ${TRUSS.height} ft truss`, ok: false },
+      { k: 'Ground stacks', v: `2 × (${STACK.subs} subs + 1 top), at the stage front`, ok: false },
+      { k: 'Fills / delays', v: `2 side fill · 2 delay on tripods, top at ${SPEAKER.top} ft`, ok: false },
       { k: 'Mixing desk', v: `≈ ${FOH.width} × ${FOH.depth} ft, in the foyer`, ok: false },
     ],
     view: { pos: [-30, 15, 58], target: [0, 5, -30] },
@@ -355,7 +362,7 @@ export const SECTIONS = [
     name: 'Event Seating',
     short: 'Seating',
     center: [0, (STAGE.zFront + SEATING.frontClear + SHED_HALF_L - SEATING.foyer) / 2], size: [COLUMN_ZONE * 2, SHED_HALF_L - SEATING.foyer - STAGE.zFront - SEATING.frontClear], height: 4,
-    desc: 'White-covered banquet chairs facing the stage in two symmetrical blocks, left and right of the 10 ft central walkway. Each block runs from the walkway to a side aisle along the columns and is split by two cross aisles. Chairs are left out round the speakers and the delay-screen stands so they can be serviced. Switch between Layout A and Layout B with the seating toggle.',
+    desc: 'White-covered banquet chairs facing the stage in two symmetrical blocks, left and right of the 10 ft central walkway. Each block runs from the walkway to a side aisle along the columns and is split by two cross aisles. Chairs are left out round the speakers and the delay-screen stages so they can be serviced. Switch between Layout A and Layout B with the seating toggle.',
     dims: [{ k: 'Chairs', v: '', ok: false }],
     dimsFor: (id) => {
       const s = seatingLayout(id)
@@ -413,10 +420,11 @@ export const SECTIONS = [
     name: 'Entrance',
     short: 'Entrance',
     center: [0, SHED_HALF_L], size: [ENTRANCE.opening, 6], height: SHED.eaveHeight,
-    desc: 'The open gable end of the shed is the guest entrance, with tall flower urns on either side and white drapes tied back to the gable posts. The red carpet runs straight up the centre aisle to the stage.',
+    desc: `The entrance end is closed in white PVC with pleated drapes inside, except for a ${ENTRANCE.opening} ft doorway exactly as wide as the paved pathway, framed by aluminium door posts and tall flower urns. The red carpet runs straight up the central walkway to the stage.`,
     dims: [
-      { k: 'Gable opening', v: `${SHED.width} ft (open below the eave)`, ok: false },
-      { k: 'Eave height', v: `≈ ${SHED.eaveHeight} ft`, ok: true },
+      { k: 'Doorway', v: `${ENTRANCE.opening} ft wide (= pathway) × ${fmtFt(SHED.eaveHeight - 1.3)} high`, ok: false },
+      { k: 'Front wall', v: 'closed in PVC either side of the doorway', ok: true },
+      { k: 'Eave height', v: `${SHED.eaveHeight} ft`, ok: true },
     ],
     view: { pos: [14, 8, 128], target: [0, 9, SHED_HALF_L] },
   },
