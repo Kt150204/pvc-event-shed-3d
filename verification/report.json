@@ -259,8 +259,8 @@
     {
       "group": "Seating, Layout A",
       "name": "Chair count: rendered = computed layout",
-      "expected": "1530",
-      "actual": "1530 (all 2 chair meshes agree)",
+      "expected": "1518",
+      "actual": "1518 (all 2 chair meshes agree)",
       "ok": true,
       "note": ""
     },
@@ -268,7 +268,7 @@
       "group": "Seating, Layout A",
       "name": "Capacity target ≈ 1,500",
       "expected": "1,500 ± 5 %",
-      "actual": "1,530",
+      "actual": "1,518",
       "ok": true,
       "note": ""
     },
@@ -299,8 +299,8 @@
     {
       "group": "Seating, Layout A",
       "name": "Two symmetrical blocks (left / right)",
-      "expected": "mirror images",
-      "actual": "765 / 765, mirrored",
+      "expected": "mirror images, except the FOH console cut-out (left)",
+      "actual": "753 / 765, mirrored except the 12 chairs at the console",
       "ok": true,
       "note": ""
     },
@@ -371,8 +371,8 @@
     {
       "group": "Seating, Layout B",
       "name": "Chair count: rendered = computed layout",
-      "expected": "1570",
-      "actual": "1570 (all 2 chair meshes agree)",
+      "expected": "1553",
+      "actual": "1553 (all 2 chair meshes agree)",
       "ok": true,
       "note": ""
     },
@@ -380,7 +380,7 @@
       "group": "Seating, Layout B",
       "name": "Capacity target ≈ 2,000 \"if feasible\"",
       "expected": "maximum that fits; 2,000 only if it fits",
-      "actual": "1,570 = the maximum (grid 1634 − 64 at equipment); 2,000 does not fit",
+      "actual": "1,553 = the maximum (grid 1634 − 81 at equipment); 2,000 does not fit",
       "ok": true,
       "note": "see CAPACITY.md"
     },
@@ -411,8 +411,8 @@
     {
       "group": "Seating, Layout B",
       "name": "Two symmetrical blocks (left / right)",
-      "expected": "mirror images",
-      "actual": "785 / 785, mirrored",
+      "expected": "mirror images, except the FOH console cut-out (left)",
+      "actual": "768 / 785, mirrored except the 17 chairs at the console",
       "ok": true,
       "note": ""
     },
@@ -522,6 +522,14 @@
     },
     {
       "group": "Rig & AV",
+      "name": "Mixing console directly behind the left delay screen, facing the stage",
+      "expected": "stage side of the delay stage, 0.5–3 ft clear, console toward the stage",
+      "actual": "x -33.6…-25.6, z 2.7…7.7; 0.99 ft from the delay stage; facing (0, -1)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "group": "Rig & AV",
       "name": "Truss towers beside the 40 ft stage",
       "expected": "towers outside ±20 ft",
       "actual": "±24 ft (inner face ±23.3)",
@@ -579,14 +587,14 @@
   ],
   "layouts": {
     "A": {
-      "count": 1530,
-      "left": 765,
+      "count": 1518,
+      "left": 753,
       "right": 765,
       "rows": 42,
       "perSide": 19,
       "seatPitch": 1.55,
       "rowPitch": 2.6,
-      "removed": 66,
+      "removed": 78,
       "walkway": 10.01,
       "sideAisle": 3.73,
       "crossAisles": [
@@ -600,14 +608,14 @@
       ]
     },
     "B": {
-      "count": 1570,
-      "left": 785,
+      "count": 1553,
+      "left": 768,
       "right": 785,
       "rows": 43,
       "perSide": 19,
       "seatPitch": 1.5,
       "rowPitch": 2.5,
-      "removed": 64,
+      "removed": 81,
       "walkway": 10.01,
       "sideAisle": 4.63,
       "crossAisles": [
@@ -694,8 +702,8 @@
   "stats": {
     "meshes": 158,
     "instanced": 49,
-    "triangles": 2020336,
-    "vertices": 3277420,
+    "triangles": 2014384,
+    "vertices": 3262780,
     "materials": [
       "MeshBasicMaterial",
       "MeshBasicMaterial:glow-amber",
@@ -739,11 +747,11 @@
       "ShaderMaterial"
     ],
     "flowers": 3012,
-    "chairsDefault": 1530
+    "chairsDefault": 1518
   },
   "summary": {
-    "passed": 72,
-    "total": 72,
-    "at": "2026-12-09T15:39:06.282Z"
+    "passed": 73,
+    "total": 73,
+    "at": "2026-12-09T15:51:36.320Z"
   }
 }

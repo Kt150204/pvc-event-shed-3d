@@ -12,7 +12,7 @@ import { Asset } from './common'
    mid-hall, each 8 × 6 ft on its own small 4 ft stage (no truss) and turned
    inward; the PA: flown line arrays on the stage truss, ground stacks at the
    stage front, side-fill and delay speakers on tripods; the front-of-house
-   mixing desk in the foyer.
+   mixing console behind the left delay screen.
 ================================================================== */
 
 /* Small 4 ft stage for an LED screen (no truss). Local frame: screen faces +Z, origin on the floor.
@@ -161,10 +161,10 @@ export function Speakers() {
 
 export function FrontOfHouse() {
   const geo = useMemo(() => fohGeo(FOH.width, FOH.depth), [])
-  // faces the stage (-Z)
+  // console toward the stage (-Z), engineer's stools on the +Z side (back to the left delay stage)
   return (
     <group name="foh-mixing-desk">
-      <Asset geo={geo} items={[{ p: [FOH.x, 0, FOH.z], ry: Math.PI }]} />
+      <Asset geo={geo} items={[{ p: [FOH.x, 0, FOH.z], ry: FOH.rotY }]} />
     </group>
   )
 }

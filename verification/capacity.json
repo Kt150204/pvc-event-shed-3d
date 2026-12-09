@@ -14,12 +14,12 @@
   },
   "layouts": {
     "A": {
-      "count": 1530,
-      "left": 765,
+      "count": 1518,
+      "left": 753,
       "right": 765,
       "rows": 42,
       "perSide": 19,
-      "removed": 66,
+      "removed": 78,
       "stats": {
         "seatPitch": 1.55,
         "rowPitch": 2.6,
@@ -38,12 +38,12 @@
       }
     },
     "B": {
-      "count": 1570,
-      "left": 785,
+      "count": 1553,
+      "left": 768,
       "right": 785,
       "rows": 43,
       "perSide": 19,
-      "removed": 64,
+      "removed": 81,
       "stats": {
         "seatPitch": 1.5,
         "rowPitch": 2.5,
@@ -65,63 +65,63 @@
   "whatIf": [
     {
       "scenario": "Layout B as designed",
-      "chairs": 1570,
+      "chairs": 1553,
       "verdict": "Recommended maximum."
     },
     {
       "scenario": "B with no cross aisles",
-      "chairs": 1684,
+      "chairs": 1666,
       "verdict": "Rejected: 46-row blocks ≈ 114 ft deep with no way across; slow evacuation."
     },
     {
       "scenario": "B with no cross aisles, 2 ft side aisles",
-      "chairs": 1764,
+      "chairs": 1743,
       "verdict": "Rejected: side aisles too narrow for exit flow along the columns."
     },
     {
       "scenario": "B with 2.25 ft rows (≈ 9\" clear)",
-      "chairs": 1754,
+      "chairs": 1737,
       "verdict": "Rejected: below the 12\" minimum clear between rows."
     },
     {
       "scenario": "B with 6 ft walkway",
-      "chairs": 1734,
+      "chairs": 1714,
       "verdict": "Rejected: the brief fixes the walkway at 10 ft."
     },
     {
       "scenario": "All of the above at once",
-      "chairs": 2154,
+      "chairs": 2130,
       "verdict": "Rejected: breaks every circulation rule."
     }
   ],
   "grid": [
     {
-      "3": 1314,
+      "3": 1303,
       "seatPitch": 1.5,
-      "2.5": 1570,
-      "2.6": 1538,
-      "2.75": 1426
+      "2.5": 1553,
+      "2.6": 1526,
+      "2.75": 1414
     },
     {
-      "3": 1242,
+      "3": 1231,
       "seatPitch": 1.6,
-      "2.5": 1484,
-      "2.6": 1456,
-      "2.75": 1348
+      "2.5": 1467,
+      "2.6": 1444,
+      "2.75": 1336
     },
     {
-      "3": 1170,
+      "3": 1159,
       "seatPitch": 1.75,
-      "2.5": 1398,
-      "2.6": 1368,
-      "2.75": 1272
+      "2.5": 1381,
+      "2.6": 1356,
+      "2.75": 1260
     },
     {
-      "3": 1032,
+      "3": 1022,
       "seatPitch": 2,
-      "2.5": 1234,
-      "2.6": 1210,
-      "2.75": 1120
+      "2.5": 1219,
+      "2.6": 1200,
+      "2.75": 1110
     }
   ],
   "twoThousand": {

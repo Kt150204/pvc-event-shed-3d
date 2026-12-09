@@ -134,8 +134,10 @@ export const SPEAKERS = [
 ]
 export const SPEAKER = { w: 1.6, h: 2.6, d: 1.5, top: 9.2, legR: 1.75 } // ≈ 15" two-way cabinet; `top` = cabinet top above floor; tripod leg radius
 
-/** Front-of-house mixing position in the entrance foyer, clear of the walkway and the seating (estimated). */
-export const FOH = { x: -16, z: 74.5, width: 8, depth: 5 }
+/** Front-of-house mixing console (client request, revision 3): directly behind the LEFT delay screen, on the stage side
+ *  of its 4 ft stage, facing the main stage. The engineer sits with their back to the delay stage; the riser keeps
+ *  ≥ 1 ft clear of it and stays inside the side-aisle line. Chairs are removed round it (equipClear). Estimated. */
+export const FOH = { x: -(LED_DELAY.x + 0.9), z: 5.2, width: 8, depth: 5, rotY: 0 } // rotY 0 = console toward the stage (-Z)
 
 /** Entrance (open gable end, +Z). */
 export const ENTRANCE = { z: SHED_HALF_L, opening: 30 } // doorway in the closed front wall = the paved pathway width
@@ -156,11 +158,11 @@ export const COLUMN_ZONE = SHED_HALF_W - SHED.colW / 2 - 1.5
 /** Circulation rules shared by every layout. */
 export const SEATING = {
   frontClear: 8, // stage front → front edge of the first row (front cross aisle, the steps land in it)
-  foyer: 10, // entrance foyer behind the last row (FOH desk, entry and exit)
+  foyer: 10, // entrance foyer behind the last row (entry and exit)
   sideAisle: 3.5, // minimum clear between the outer chair and the column zone
   crossAisles: 2, // cross aisles splitting each block into three
   crossAisle: 4, // clear width of each cross aisle (back of one chair to the front of the next)
-  equipClear: 0.4, // service clearance round tripods, truss bases and the FOH desk
+  equipClear: 0.4, // service clearance round tripods, truss bases, stacks and the FOH console
 }
 /** Two configurable layouts. Seat pitch = lateral centre-to-centre (target 1.5–2 ft); row pitch = back-to-back. */
 export const LAYOUTS = {
@@ -348,12 +350,12 @@ export const SECTIONS = [
     name: 'Audio System (PA)',
     short: 'Audio',
     center: [0, 0], size: [SHED.width - 2, 108], height: 11,
-    desc: `The main PA ("DJ boxes") is flown and ground-stacked. Each side has a line array of ${LINE_ARRAY.boxes} cabinets hung on chain hoists from the front beam of the stage truss (never from the shed), just outside the stage edge and turned inward. Below it, ${STACK.subs} subwoofers and a two-way top are stacked on the floor at each front corner of the stage. A side-fill pair and a delay pair on tripods stand at the outer edge of the seating blocks, each in a small cut-out just behind a cross aisle so the crew can reach it from the side aisle. The mixing desk (front of house) sits in the entrance foyer, clear of the walkway.`,
+    desc: `The main PA ("DJ boxes") is flown and ground-stacked. Each side has a line array of ${LINE_ARRAY.boxes} cabinets hung on chain hoists from the front beam of the stage truss (never from the shed), just outside the stage edge and turned inward. Below it, ${STACK.subs} subwoofers and a two-way top are stacked on the floor at each front corner of the stage. A side-fill pair and a delay pair on tripods stand at the outer edge of the seating blocks, each in a small cut-out just behind a cross aisle so the crew can reach it from the side aisle. The mixing console (front of house) sits directly behind the left delay screen, facing the stage.`,
     dims: [
       { k: 'Flown line arrays', v: `2 × ${LINE_ARRAY.boxes} cabinets, from the ${TRUSS.height} ft truss`, ok: false },
       { k: 'Ground stacks', v: `2 × (${STACK.subs} subs + 1 top), at the stage front`, ok: false },
       { k: 'Fills / delays', v: `2 side fill · 2 delay on tripods, top at ${SPEAKER.top} ft`, ok: false },
-      { k: 'Mixing desk', v: `≈ ${FOH.width} × ${FOH.depth} ft, in the foyer`, ok: false },
+      { k: 'Mixing console', v: `≈ ${FOH.width} × ${FOH.depth} ft, behind the left delay screen`, ok: false },
     ],
     view: { pos: [-30, 15, 58], target: [0, 5, -30] },
   },
@@ -362,7 +364,7 @@ export const SECTIONS = [
     name: 'Event Seating',
     short: 'Seating',
     center: [0, (STAGE.zFront + SEATING.frontClear + SHED_HALF_L - SEATING.foyer) / 2], size: [COLUMN_ZONE * 2, SHED_HALF_L - SEATING.foyer - STAGE.zFront - SEATING.frontClear], height: 4,
-    desc: 'White-covered banquet chairs facing the stage in two symmetrical blocks, left and right of the 10 ft central walkway. Each block runs from the walkway to a side aisle along the columns and is split by two cross aisles. Chairs are left out round the speakers and the delay-screen stages so they can be serviced. Switch between Layout A and Layout B with the seating toggle.',
+    desc: 'White-covered banquet chairs facing the stage in two symmetrical blocks, left and right of the 10 ft central walkway. Each block runs from the walkway to a side aisle along the columns and is split by two cross aisles. Chairs are left out round the speakers, the delay-screen stages and the mixing console behind the left delay screen. Switch between Layout A and Layout B with the seating toggle.',
     dims: [{ k: 'Chairs', v: '', ok: false }],
     dimsFor: (id) => {
       const s = seatingLayout(id)

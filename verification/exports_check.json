@@ -1,15 +1,15 @@
 {
   "glb_A": {
     "file": "pvc-event-shed.glb",
-    "size_mb": 33.7,
+    "size_mb": 33.5,
     "structure_ft": [
       80.0,
       160.0
     ],
     "stage_width_ft": 40.0,
     "stage_centre_x": 0.0,
-    "chairs": 1530,
-    "chairs_expected": 1530,
+    "chairs": 1518,
+    "chairs_expected": 1518,
     "walkway_chair_free_ft": 10.01,
     "walkway_intrusions": {},
     "ok": true
@@ -17,22 +17,22 @@
   "usdz_A": {
     "file": "pvc-event-shed.usdz",
     "size_mb": 31.9,
-    "chairs": 1530,
-    "chairs_expected": 1530,
+    "chairs": 1518,
+    "chairs_expected": 1518,
     "walkway_chair_free_ft": 10.04,
     "ok": true
   },
   "glb_B": {
     "file": "pvc-event-shed-layoutB.glb",
-    "size_mb": 34.3,
+    "size_mb": 34.0,
     "structure_ft": [
       80.0,
       160.0
     ],
     "stage_width_ft": 40.0,
     "stage_centre_x": 0.0,
-    "chairs": 1570,
-    "chairs_expected": 1570,
+    "chairs": 1553,
+    "chairs_expected": 1553,
     "walkway_chair_free_ft": 10.01,
     "walkway_intrusions": {},
     "ok": true
@@ -40,8 +40,8 @@
   "usdz_B": {
     "file": "pvc-event-shed-layoutB.usdz",
     "size_mb": 32.1,
-    "chairs": 1570,
-    "chairs_expected": 1570,
+    "chairs": 1553,
+    "chairs_expected": 1553,
     "walkway_chair_free_ft": 10.04,
     "ok": true
   },

@@ -264,8 +264,12 @@ const result = await page.evaluate(async () => {
     const left = chairs.filter((c) => c.x < 0), right = chairs.filter((c) => c.x > 0)
     const key = (c) => `${Math.abs(c.x).toFixed(2)},${c.z.toFixed(2)}`
     const rs = new Set(right.map(key))
-    const mirrored = left.every((c) => rs.has(key(c))) && left.length === right.length
-    check(G, 'Two symmetrical blocks (left / right)', 'mirror images', `${left.length} / ${right.length}${mirrored ? ', mirrored' : ', NOT mirrored'}`, mirrored)
+    // the only intended asymmetry: the FOH mixing console behind the left delay screen (one console, left block)
+    const foh = L.floorObstacles().find((o) => o.id === 'foh')
+    const fohCut = right.filter((c) => L.chairHits(-c.x, c.z, foh))
+    const ls = new Set(left.map(key))
+    const mirrored = left.every((c) => rs.has(key(c))) && right.every((c) => ls.has(key(c)) || fohCut.includes(c)) && left.length + fohCut.length === right.length
+    check(G, 'Two symmetrical blocks (left / right)', 'mirror images, except the FOH console cut-out (left)', `${left.length} / ${right.length}, ${mirrored ? `mirrored except the ${fohCut.length} chairs at the console` : 'NOT mirrored'}`, mirrored)
     // walkway clear
     const innerEdge = Math.min(...chairs.map((c) => Math.min(Math.abs(c.b.min.x), Math.abs(c.b.max.x))))
     check(G, 'Central walkway: chair-free width', `≥ ${L.WALKWAY.width} ft, continuous`, `${fx(innerEdge * 2, 3)} ft, from ${fx(L.WALKWAY.z0)} to ${L.WALKWAY.z1}`, innerEdge * 2 >= L.WALKWAY.width - 1e-3)
@@ -332,6 +336,18 @@ const result = await page.evaluate(async () => {
     const sideHits = []
     for (const s of L.SCREENS.filter((s) => s.kind === 'side')) for (const o of others) if (sat(quad(named(s.id)), o.q)) sideHits.push(`${s.id} × ${o.id}`)
     check('Rig & AV', 'Side screen stages beside the main stage, clear of the truss and PA', '0 overlaps', sideHits.length ? sideHits.join(', ') : '0', sideHits.length === 0)
+  }
+  {
+    // FOH console: directly behind the left delay screen (stage side of its 4 ft stage), facing the main stage, clear of it
+    const g = named('foh-mixing-desk'), fb = box(g), ds = L.LED_DELAYS.find((d) => d.id === 'delayLeft')
+    const dq = L.obbCorners({ ...ds, ...L.delayStageFootprint() })
+    const back = [dq[0], dq[1]] // the delay stage's rear edge (local z0)
+    const zAt = (x) => back[0][1] + ((x - back[0][0]) / (back[1][0] - back[0][0])) * (back[1][1] - back[0][1])
+    const gapMin = Math.min(zAt(fb.min.x), zAt(fb.max.x)) - fb.max.z
+    const behind = fb.min.x > Math.min(back[0][0], back[1][0]) - 0.5 && fb.max.x < Math.max(back[0][0], back[1][0]) + 0.5 && gapMin > 0.5 && gapMin < 3
+    let o; g.traverse((m) => m.isInstancedMesh && !o && (o = m)); o.getMatrixAt(0, m4)
+    const fwd = new THREE.Vector3(0, 0, -1).transformDirection(m4) // console side
+    check('Rig & AV', 'Mixing console directly behind the left delay screen, facing the stage', 'stage side of the delay stage, 0.5–3 ft clear, console toward the stage', `x ${fx(fb.min.x)}…${fx(fb.max.x)}, z ${fx(fb.min.z)}…${fx(fb.max.z)}; ${fx(gapMin)} ft from the delay stage; facing (${fx(fwd.x)}, ${fx(fwd.z)})`, behind && fwd.z < -0.9 && Math.abs(fb.min.x) <= L.COLUMN_ZONE - L.SEATING.sideAisle)
   }
   check('Rig & AV', `Truss towers beside the ${L.STAGE.width} ft stage`, `towers outside ±${L.STAGE.width / 2} ft`, `±${L.TRUSS.x} ft (inner face ±${fx(L.TRUSS.x - L.TRUSS.size / 2)})`, L.TRUSS.x - L.TRUSS.size / 2 > L.STAGE.width / 2)
   const ledMainTop = L.STAGE.height + L.LED_MAIN.lift + L.LED_MAIN.height

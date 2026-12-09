@@ -40,7 +40,7 @@ const shots = [
   ['23-interior-layoutB', (s) => { s.setSeatLayout('B'); s.view('inside') }],
   ['24-ceiling-lighting', (s) => { s.setSeatLayout('A'); s.select('lighting') }],
   ['25-view-from-stage', (s) => { s.clearSelection(); eval(LOOK1) }, { LOOK1: look([0, 10, -54], [0, 5, 60]) }],
-  ['26-foh-mixing-desk', (s) => { s.clearSelection(); eval(LOOK1) }, { LOOK1: look([-6, 7.5, 79.5], [-16, 3.5, 72]) }],
+  ['26-foh-behind-delay-left', (s) => { s.clearSelection(); eval(LOOK1) }, { LOOK1: look([-13, 8.5, -4], [-29, 4, 7.5]) }],
   ['27-walkthrough', (s) => s.setMode('walk')],
   // evening
   ['28-exterior-evening', (s) => { s.setMode('orbit'); s.toggleNight(); s.view('aerial') }],
